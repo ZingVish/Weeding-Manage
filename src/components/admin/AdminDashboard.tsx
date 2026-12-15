@@ -135,7 +135,7 @@ export default function AdminDashboard({
     void loadOverview(false);
   }, [loadOverview]);
 
-  const coupleNames = data?.settings?.couple_names || 'Aarav & Ananya';
+  const coupleNames = data?.settings?.couple_names || 'Wedding Host Console';
 
   const tabCounts: Partial<Record<AdminTabId, number>> = data
     ? {

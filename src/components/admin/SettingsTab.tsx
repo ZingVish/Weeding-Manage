@@ -438,7 +438,7 @@ export default function SettingsTab({
                       shagun_upi_id: e.target.value,
                     })
                   }
-                  placeholder="e.g. aarav@okaxis or 9876543210@ybl"
+                  placeholder="e.g. yourname@okaxis or 9876543210@ybl"
                   className="w-full px-3 py-2 rounded-xl border border-[#D4AF37]/40 bg-white font-mono text-xs"
                 />
               </div>
@@ -455,7 +455,7 @@ export default function SettingsTab({
                       shagun_payee_name: e.target.value,
                     })
                   }
-                  placeholder="e.g. Aarav Sharma"
+                  placeholder="e.g. Account Holder Name"
                   className="w-full px-3 py-2 rounded-xl border border-[#D4AF37]/40 bg-white"
                 />
               </div>

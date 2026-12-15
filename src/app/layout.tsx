@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Cormorant_Garamond, Plus_Jakarta_Sans } from 'next/font/google';
+import { createClient, hasSupabaseEnv } from '@/lib/supabase/server';
 import './globals.css';
 
 const cormorant = Cormorant_Garamond({
@@ -17,11 +18,33 @@ const jakarta = Plus_Jakarta_Sans({
   display: 'swap',
 });
 
-export const metadata: Metadata = {
-  title: 'Aarav & Ananya | Royal Wedding Celebration',
-  description:
-    'Join us in celebrating the wedding of Aarav & Ananya on January 31, 2027 in Udaipur, Rajasthan.',
-};
+export async function generateMetadata(): Promise<Metadata> {
+  let coupleNames = 'Wedding Celebration';
+  let venueCity = '';
+
+  if (hasSupabaseEnv()) {
+    try {
+      const supabase = await createClient();
+      const { data } = await supabase
+        .from('wedding_settings')
+        .select('couple_names, venue_city')
+        .eq('id', 1)
+        .maybeSingle();
+
+      if (data?.couple_names) coupleNames = data.couple_names;
+      if (data?.venue_city) venueCity = data.venue_city;
+    } catch {
+      // Use neutral fallback
+    }
+  }
+
+  return {
+    title: `${coupleNames} | Wedding Celebration`,
+    description: venueCity
+      ? `Join us in celebrating the wedding of ${coupleNames} in ${venueCity}.`
+      : `Join us in celebrating the wedding of ${coupleNames}.`,
+  };
+}
 
 export default function RootLayout({
   children,

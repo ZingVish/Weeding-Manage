@@ -59,10 +59,10 @@ export async function GET() {
   const expenses = (expensesRes.data ?? []) as ExpenseRecord[];
   const settings: WeddingSettings = (settingsRes.data as WeddingSettings | null) ?? {
     id: 1,
-    couple_names: 'Aarav & Ananya',
+    couple_names: 'Our Wedding',
     wedding_date: '2027-01-31',
-    venue_city: 'Udaipur, Rajasthan',
-    photo_upload_url: 'https://drive.google.com',
+    venue_city: '',
+    photo_upload_url: '',
     welcome_message:
       'With the blessings of our families, we invite you to celebrate our union.',
   };

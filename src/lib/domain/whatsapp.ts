@@ -10,7 +10,7 @@ export function buildWhatsAppInviteMessage(
   guest: Pick<GuestRecord, 'guest_name' | 'invite_code' | 'allowed_events'>,
   events: WeddingEvent[],
   baseUrl: string,
-  coupleNames = 'Aarav & Ananya'
+  coupleNames = 'Our Wedding'
 ): string {
   const allowedEvents = filterEventsForGuest(events, guest.allowed_events);
   const eventNames =
@@ -40,7 +40,7 @@ export function buildWhatsAppShareUrl(
   >,
   events: WeddingEvent[],
   baseUrl: string,
-  coupleNames = 'Aarav & Ananya'
+  coupleNames = 'Our Wedding'
 ): string {
   const digits = normalizePhoneForWhatsApp(guest.phone);
   const message = buildWhatsAppInviteMessage(guest, events, baseUrl, coupleNames);
