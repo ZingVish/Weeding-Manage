@@ -3,7 +3,7 @@
 import React, { Suspense, useState } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { ArrowLeft, Crown, Lock, Mail } from 'lucide-react';
+import { ArrowLeft, Crown, Loader2, Lock, Mail } from 'lucide-react';
 import { createClient } from '@/lib/supabase/client';
 
 function AdminLoginForm() {
@@ -110,9 +110,16 @@ function AdminLoginForm() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-3.5 rounded-xl bg-gradient-to-r from-[#5A0B15] via-[#6B0F1A] to-[#7D1220] text-[#FAF5EC] font-semibold text-sm shadow-lg shadow-[#6B0F1A]/20 hover:brightness-110 transition disabled:opacity-60 cursor-pointer"
+            className="inline-flex w-full items-center justify-center gap-2 py-3.5 rounded-xl bg-gradient-to-r from-[#5A0B15] via-[#6B0F1A] to-[#7D1220] text-[#FAF5EC] font-semibold text-sm shadow-lg shadow-[#6B0F1A]/20 hover:brightness-110 transition disabled:opacity-60 cursor-pointer"
           >
-            {loading ? 'Signing In...' : 'Sign In to Dashboard'}
+            {loading ? (
+              <>
+                <Loader2 className="w-4 h-4 animate-spin text-[#E6C667]" />
+                <span>Signing In...</span>
+              </>
+            ) : (
+              'Sign In to Dashboard'
+            )}
           </button>
         </form>
 

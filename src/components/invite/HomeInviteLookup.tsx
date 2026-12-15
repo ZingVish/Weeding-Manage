@@ -7,6 +7,7 @@ import {
   ArrowRight,
   CalendarHeart,
   KeyRound,
+  Loader2,
   Lock,
   MapPin,
   Sparkles,
@@ -68,6 +69,7 @@ export default function HomeInviteLookup({
   const router = useRouter();
   const [inviteCode, setInviteCode] = useState('');
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [navigating, setNavigating] = useState(false);
   const daysLeft = getDaysUntilWedding(weddingDate);
   const formattedDate = formatWeddingDate(weddingDate);
 
@@ -79,6 +81,7 @@ export default function HomeInviteLookup({
       return;
     }
     setErrorMsg(null);
+    setNavigating(true);
     router.push(`/invite/${encodeURIComponent(normalized)}`);
   }
 
@@ -188,10 +191,20 @@ export default function HomeInviteLookup({
 
             <button
               type="submit"
-              className="group inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#5A0B15] via-[#6B0F1A] to-[#7D1220] px-6 py-3.5 text-sm sm:text-base font-semibold text-[#FAF5EC] shadow-lg shadow-[#6B0F1A]/20 transition hover:brightness-110 active:scale-[0.99] cursor-pointer"
+              disabled={navigating}
+              className="group inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#5A0B15] via-[#6B0F1A] to-[#7D1220] px-6 py-3.5 text-sm sm:text-base font-semibold text-[#FAF5EC] shadow-lg shadow-[#6B0F1A]/20 transition hover:brightness-110 active:scale-[0.99] disabled:opacity-70 cursor-pointer"
             >
-              <span>View Invitation &amp; RSVP</span>
-              <ArrowRight className="h-4 w-4 text-[#E6C667] transition-transform group-hover:translate-x-0.5" />
+              {navigating ? (
+                <>
+                  <Loader2 className="h-4 w-4 animate-spin text-[#E6C667]" />
+                  <span>Opening Invitation...</span>
+                </>
+              ) : (
+                <>
+                  <span>View Invitation &amp; RSVP</span>
+                  <ArrowRight className="h-4 w-4 text-[#E6C667] transition-transform group-hover:translate-x-0.5" />
+                </>
+              )}
             </button>
           </form>
 

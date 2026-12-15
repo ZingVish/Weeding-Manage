@@ -5,6 +5,7 @@ import {
   Edit3,
   Gift,
   IndianRupee,
+  Loader2,
   Plus,
   Search,
   Trash2,
@@ -400,8 +401,9 @@ export default function ShagunBudgetTab({
             <button
               type="submit"
               disabled={savingShagun}
-              className="w-full py-2.5 rounded-xl bg-[#6B0F1A] text-white font-semibold hover:bg-[#4A0810] disabled:opacity-60 cursor-pointer"
+              className="w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-xl bg-[#6B0F1A] text-white font-semibold hover:bg-[#4A0810] disabled:opacity-60 cursor-pointer"
             >
+              {savingShagun && <Loader2 className="w-4 h-4 animate-spin" />}
               {savingShagun ? 'Saving...' : 'Save Shagun Entry'}
             </button>
           </form>
@@ -732,8 +734,9 @@ export default function ShagunBudgetTab({
                 <button
                   type="submit"
                   disabled={savingExpense}
-                  className="px-4 py-2 rounded-xl bg-[#6B0F1A] text-white font-semibold hover:bg-[#4A0810] disabled:opacity-60"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#6B0F1A] text-white font-semibold hover:bg-[#4A0810] disabled:opacity-60 cursor-pointer"
                 >
+                  {savingExpense && <Loader2 className="w-4 h-4 animate-spin" />}
                   {savingExpense ? 'Saving...' : 'Save Expense'}
                 </button>
               </div>

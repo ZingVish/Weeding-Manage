@@ -7,6 +7,7 @@ import {
   Crown,
   Gift,
   LayoutDashboard,
+  Loader2,
   LogOut,
   RefreshCw,
   Settings,
@@ -72,7 +73,11 @@ export function AdminSignOutButton({
         'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-white/15 bg-white/10 text-[#FAF5EC] text-xs font-medium hover:bg-white/20 transition cursor-pointer disabled:opacity-60 backdrop-blur-sm'
       }
     >
-      <LogOut className="w-3.5 h-3.5 text-[#E6C667]" />
+      {signingOut ? (
+        <Loader2 className="w-3.5 h-3.5 animate-spin text-[#E6C667]" />
+      ) : (
+        <LogOut className="w-3.5 h-3.5 text-[#E6C667]" />
+      )}
       {signingOut ? 'Signing out...' : label}
     </button>
   );

@@ -8,6 +8,7 @@ import {
   Gift,
   Heart,
   Image as ImageIcon,
+  Loader2,
   Plus,
   Save,
   Sparkles,
@@ -486,7 +487,11 @@ export default function SettingsTab({
               disabled={savingSettings}
               className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#6B0F1A] text-white font-semibold hover:bg-[#4A0810] disabled:opacity-60 cursor-pointer"
             >
-              <Save className="w-4 h-4" />
+              {savingSettings ? (
+                <Loader2 className="w-4 h-4 animate-spin" />
+              ) : (
+                <Save className="w-4 h-4" />
+              )}
               {savingSettings ? 'Saving...' : 'Save Wedding Settings'}
             </button>
           </div>
@@ -679,7 +684,11 @@ export default function SettingsTab({
                 disabled={creatingEvent}
                 className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#6B0F1A] text-white text-xs font-semibold hover:bg-[#4A0810] disabled:opacity-60 cursor-pointer"
               >
-                <Plus className="w-3.5 h-3.5" />
+                {creatingEvent ? (
+                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                ) : (
+                  <Plus className="w-3.5 h-3.5" />
+                )}
                 {creatingEvent ? 'Adding...' : 'Create Event'}
               </button>
             </div>
@@ -715,7 +724,11 @@ export default function SettingsTab({
                     onClick={() => handleSaveEvent(ev.id)}
                     className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#6B0F1A] text-white text-xs font-semibold hover:bg-[#4A0810] disabled:opacity-60 cursor-pointer"
                   >
-                    <Save className="w-3.5 h-3.5" />
+                    {isSaving ? (
+                      <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                    ) : (
+                      <Save className="w-3.5 h-3.5" />
+                    )}
                     {isSaving ? 'Saving...' : 'Save Event'}
                   </button>
                 </div>
@@ -919,7 +932,9 @@ export default function SettingsTab({
                           : 'border-emerald-600 bg-emerald-600 text-white hover:bg-emerald-700'
                       }`}
                     >
-                      {wish.is_approved ? (
+                      {isBusy ? (
+                        <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                      ) : wish.is_approved ? (
                         <>
                           <EyeOff className="w-3.5 h-3.5" />
                           Hide
@@ -935,9 +950,13 @@ export default function SettingsTab({
                       type="button"
                       disabled={isBusy}
                       onClick={() => handleDeleteWish(wish)}
-                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl border border-rose-200 text-rose-700 text-xs hover:bg-rose-50 cursor-pointer"
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl border border-rose-200 text-rose-700 text-xs hover:bg-rose-50 disabled:opacity-60 cursor-pointer"
                     >
-                      <Trash2 className="w-3.5 h-3.5" />
+                      {isBusy ? (
+                        <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                      ) : (
+                        <Trash2 className="w-3.5 h-3.5" />
+                      )}
                     </button>
                   </div>
                 </div>

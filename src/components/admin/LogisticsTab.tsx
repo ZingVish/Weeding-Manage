@@ -5,6 +5,7 @@ import {
   BedDouble,
   Car,
   CheckCircle2,
+  Loader2,
   MapPin,
   Save,
   Search,
@@ -332,8 +333,12 @@ export default function LogisticsTab({
                       onClick={() => handleSave(guest)}
                       className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-[#6B0F1A] text-white text-sm font-medium hover:bg-[#4A0810] disabled:opacity-60 cursor-pointer"
                     >
-                      <Save className="w-4 h-4" />
-                      {isSaving ? 'Saving' : 'Save'}
+                      {isSaving ? (
+                        <Loader2 className="w-4 h-4 animate-spin" />
+                      ) : (
+                        <Save className="w-4 h-4" />
+                      )}
+                      {isSaving ? 'Saving...' : 'Save'}
                     </button>
                   </div>
                 </div>

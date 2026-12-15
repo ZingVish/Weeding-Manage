@@ -6,6 +6,7 @@ import {
   Download,
   Edit3,
   ExternalLink,
+  Loader2,
   MessageCircle,
   Plus,
   Search,
@@ -519,7 +520,11 @@ export default function GuestsTab({
                               : 'bg-white text-[#2B1810]/55 border-[#2B1810]/20 hover:border-[#6B0F1A]/50'
                           } ${isBusy ? 'opacity-50' : ''}`}
                         >
-                          {isAllowed && <Check className="w-3 h-3" />}
+                          {isBusy ? (
+                            <Loader2 className="w-3 h-3 animate-spin" />
+                          ) : (
+                            isAllowed && <Check className="w-3 h-3" />
+                          )}
                           {ev.name}
                         </button>
                       );
@@ -805,8 +810,9 @@ export default function GuestsTab({
                 <button
                   type="submit"
                   disabled={savingGuest}
-                  className="px-4 py-2 rounded-xl bg-[#6B0F1A] text-white text-sm font-semibold hover:bg-[#4A0810] disabled:opacity-60"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#6B0F1A] text-white text-sm font-semibold hover:bg-[#4A0810] disabled:opacity-60 cursor-pointer"
                 >
+                  {savingGuest && <Loader2 className="w-4 h-4 animate-spin" />}
                   {savingGuest ? 'Saving...' : editingGuest ? 'Save Changes' : 'Create Guest'}
                 </button>
               </div>
@@ -867,8 +873,9 @@ export default function GuestsTab({
                 <button
                   type="submit"
                   disabled={importingCsv || !csvText.trim()}
-                  className="px-4 py-2 rounded-xl bg-[#6B0F1A] text-white text-sm font-semibold hover:bg-[#4A0810] disabled:opacity-60"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#6B0F1A] text-white text-sm font-semibold hover:bg-[#4A0810] disabled:opacity-60 cursor-pointer"
                 >
+                  {importingCsv && <Loader2 className="w-4 h-4 animate-spin" />}
                   {importingCsv ? 'Importing...' : 'Import Guests'}
                 </button>
               </div>
