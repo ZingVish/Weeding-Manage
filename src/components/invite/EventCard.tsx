@@ -62,7 +62,7 @@ export default function EventCard({ event, inviteCode }: EventCardProps) {
   const accent = getCeremonyAccent(event.id, event.name);
 
   return (
-    <article className="royal-card royal-card-hover relative overflow-hidden rounded-3xl p-5 sm:p-7">
+    <article className="royal-card royal-card-hover relative w-full overflow-hidden rounded-2xl sm:rounded-3xl p-4 sm:p-7">
       <div
         className={`pointer-events-none absolute inset-y-0 left-0 w-1.5 bg-gradient-to-b ${accent.bar}`}
       />
@@ -125,13 +125,13 @@ export default function EventCard({ event, inviteCode }: EventCardProps) {
           </p>
         ) : null}
 
-        <div className="mt-5 flex flex-wrap gap-2.5">
+        <div className="mt-5 flex flex-col sm:flex-row flex-wrap gap-2.5">
           {safeMapsUrl ? (
             <a
               href={safeMapsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#C9A227]/50 bg-[#FAF5EC] px-4 py-2.5 text-xs sm:text-sm font-semibold text-[#5A0B15] transition hover:bg-[#F1E6D2] hover:border-[#C9A227]"
+              className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl border border-[#C9A227]/50 bg-[#FAF5EC] px-4 py-2.5 text-xs sm:text-sm font-semibold text-[#5A0B15] transition hover:bg-[#F1E6D2] hover:border-[#C9A227]"
             >
               <ExternalLink className="h-4 w-4 text-[#9E7B16]" />
               Open in Maps
@@ -141,7 +141,7 @@ export default function EventCard({ event, inviteCode }: EventCardProps) {
           <a
             href={icsHref}
             download={`${event.id}.ics`}
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#5A0B15] to-[#7D1220] px-4 py-2.5 text-xs sm:text-sm font-semibold text-[#FAF5EC] shadow-sm shadow-[#6B0F1A]/20 transition hover:brightness-110"
+            className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#5A0B15] to-[#7D1220] px-4 py-2.5 text-xs sm:text-sm font-semibold text-[#FAF5EC] shadow-sm shadow-[#6B0F1A]/20 transition hover:brightness-110"
           >
             <CalendarPlus className="h-4 w-4 text-[#E6C667]" />
             Add to Google Calendar (.ics)

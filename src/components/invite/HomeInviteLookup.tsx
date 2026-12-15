@@ -83,27 +83,27 @@ export default function HomeInviteLookup({
   }
 
   return (
-    <main className="mx-auto flex min-h-screen max-w-xl flex-col items-center justify-center px-4 py-12 sm:px-6">
-      <div className="royal-card relative w-full overflow-hidden rounded-[2rem] border-[#C9A227]/40 bg-white animate-royal-fade-up">
+    <main className="mx-auto flex min-h-screen w-full max-w-xl flex-col items-center justify-center px-3.5 py-6 sm:px-6 sm:py-12">
+      <div className="royal-card relative w-full overflow-hidden rounded-3xl sm:rounded-[2rem] border-[#C9A227]/40 bg-white animate-royal-fade-up">
         <div className="h-1.5 w-full royal-gold-shimmer" />
 
         {/* Velvet Royal Hero */}
-        <div className="royal-hero-pattern relative px-6 py-11 text-center text-[#FAF5EC] sm:px-12 sm:py-12">
-          <div className="pointer-events-none absolute inset-3.5 rounded-[1.35rem] border border-[#C9A227]/25" />
-          <div className="pointer-events-none absolute inset-5 rounded-[1.1rem] border border-[#C9A227]/12" />
+        <div className="royal-hero-pattern relative px-5 py-8 text-center text-[#FAF5EC] sm:px-12 sm:py-12">
+          <div className="pointer-events-none absolute inset-2.5 sm:inset-3.5 rounded-2xl sm:rounded-[1.35rem] border border-[#C9A227]/25" />
+          <div className="pointer-events-none absolute inset-4 sm:inset-5 rounded-xl sm:rounded-[1.1rem] border border-[#C9A227]/12" />
 
-          <div className="relative z-10 space-y-4">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#C9A227]/40 bg-black/25 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.26em] text-[#F3E5AB] backdrop-blur-sm">
+          <div className="relative z-10 space-y-3 sm:space-y-4">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#C9A227]/40 bg-black/25 px-3.5 py-1 text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.22em] text-[#F3E5AB] backdrop-blur-sm">
               <Sparkles className="h-3 w-3 text-[#C9A227]" />
               <span>Shubh Vivah</span>
               <Sparkles className="h-3 w-3 text-[#C9A227]" />
             </div>
 
-            <div className="pt-1">
-              <p className="text-[11px] uppercase tracking-[0.24em] text-[#F3E5AB]/75">
+            <div className="pt-0.5">
+              <p className="text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-[#F3E5AB]/75">
                 The Wedding Celebration of
               </p>
-              <h1 className="mt-2 font-display text-5xl font-semibold tracking-tight text-white sm:text-6xl">
+              <h1 className="mt-1.5 break-words font-display text-3xl sm:text-5xl font-semibold tracking-tight text-white">
                 {renderCoupleHeading(coupleNames)}
               </h1>
             </div>
@@ -144,7 +144,7 @@ export default function HomeInviteLookup({
         </div>
 
         {/* Invitation Code Lookup */}
-        <div className="px-6 py-8 sm:px-11 sm:py-9">
+        <div className="px-5 py-6 sm:px-11 sm:py-9">
           <div className="text-center">
             <h2 className="font-display text-2xl sm:text-3xl font-semibold text-[#3D070E]">
               Open Your Personal Invitation

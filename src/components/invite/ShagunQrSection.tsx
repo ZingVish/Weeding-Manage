@@ -95,12 +95,12 @@ export default function ShagunQrSection({
   return (
     <section
       aria-labelledby="shagun-qr-heading"
-      className="royal-card royal-card-hover relative overflow-hidden rounded-3xl p-5 sm:p-7"
+      className="royal-card royal-card-hover relative w-full overflow-hidden rounded-2xl sm:rounded-3xl p-4 sm:p-7"
     >
       <div className="pointer-events-none absolute inset-x-0 top-0 h-1 royal-gold-shimmer" />
 
-      <div className="flex flex-col items-center gap-6 sm:flex-row sm:items-center sm:justify-between">
-        <div className="space-y-3.5 text-center sm:text-left flex-1">
+      <div className="flex flex-col items-center gap-5 sm:flex-row sm:items-center sm:justify-between">
+        <div className="w-full min-w-0 space-y-3.5 text-center sm:text-left flex-1">
           <div className="inline-flex items-center gap-2 rounded-full border border-[#C9A227]/45 bg-[#FAF5EC] px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#800020]">
             <Gift className="h-3.5 w-3.5 text-[#9E7B16]" />
             <span>Digital Lifafa · Shagun</span>
@@ -191,7 +191,7 @@ export default function ShagunQrSection({
               ) : (
                 <>
                   <Copy className="h-3.5 w-3.5 text-[#9E7B16]" />
-                  <span className="font-mono">{cleanUpi}</span>
+                  <span className="font-mono break-all">{cleanUpi}</span>
                 </>
               )}
             </button>

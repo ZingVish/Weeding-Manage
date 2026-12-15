@@ -78,7 +78,7 @@ export default async function InvitePage({
   };
 
   return (
-    <main className="mx-auto max-w-3xl space-y-7 px-4 py-6 pb-14 sm:px-6 sm:py-10">
+    <main className="mx-auto w-full max-w-3xl overflow-x-hidden space-y-5 sm:space-y-7 px-3.5 py-5 pb-12 sm:px-6 sm:py-10">
       <InviteHeader guest={publicGuest} settings={settings} />
 
       <StayDetailsCard guest={publicGuest} />

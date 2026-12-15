@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Cormorant_Garamond, Plus_Jakarta_Sans } from 'next/font/google';
 import { createClient, hasSupabaseEnv } from '@/lib/supabase/server';
 import './globals.css';
@@ -17,6 +17,12 @@ const jakarta = Plus_Jakarta_Sans({
   variable: '--font-jakarta',
   display: 'swap',
 });
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+};
 
 export async function generateMetadata(): Promise<Metadata> {
   let coupleNames = 'Wedding Celebration';
@@ -52,8 +58,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${cormorant.variable} ${jakarta.variable}`}>
-      <body className="min-h-screen bg-[#FAF5EC] text-[#2B1810] antialiased royal-mandala-bg selection:bg-[#6B0F1A] selection:text-[#F3E5AB]">
+    <html
+      lang="en"
+      className={`${cormorant.variable} ${jakarta.variable} overflow-x-hidden`}
+    >
+      <body className="min-h-screen w-full overflow-x-hidden bg-[#FAF5EC] text-[#2B1810] antialiased royal-mandala-bg selection:bg-[#6B0F1A] selection:text-[#F3E5AB]">
         {children}
       </body>
     </html>

@@ -37,23 +37,23 @@ export default function InviteHeader({ guest, settings }: InviteHeaderProps) {
         : 'RSVP Pending';
 
   return (
-    <header className="royal-hero-pattern relative overflow-hidden rounded-[2rem] px-6 py-11 text-center text-[#FAF5EC] shadow-2xl shadow-[#3D070E]/20 border border-[#C9A227]/40 animate-royal-fade-up sm:px-10 sm:py-12">
+    <header className="royal-hero-pattern relative w-full overflow-hidden rounded-3xl sm:rounded-[2rem] px-5 py-8 text-center text-[#FAF5EC] shadow-2xl shadow-[#3D070E]/20 border border-[#C9A227]/40 animate-royal-fade-up sm:px-10 sm:py-12">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-1.5 royal-gold-shimmer" />
-      <div className="pointer-events-none absolute inset-3.5 rounded-[1.4rem] border border-[#C9A227]/25" />
-      <div className="pointer-events-none absolute inset-5 rounded-[1.15rem] border border-[#C9A227]/12" />
+      <div className="pointer-events-none absolute inset-2.5 sm:inset-3.5 rounded-2xl sm:rounded-[1.4rem] border border-[#C9A227]/25" />
+      <div className="pointer-events-none absolute inset-4 sm:inset-5 rounded-xl sm:rounded-[1.15rem] border border-[#C9A227]/12" />
 
-      <div className="relative z-10 mx-auto max-w-xl space-y-4">
-        <div className="inline-flex items-center gap-2 rounded-full border border-[#C9A227]/40 bg-black/25 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.26em] text-[#F3E5AB] backdrop-blur-sm">
+      <div className="relative z-10 mx-auto max-w-xl space-y-3 sm:space-y-4">
+        <div className="inline-flex items-center gap-2 rounded-full border border-[#C9A227]/40 bg-black/25 px-3.5 py-1 text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.22em] text-[#F3E5AB] backdrop-blur-sm">
           <Sparkles className="h-3 w-3 text-[#C9A227]" />
           <span>Shubh Vivah</span>
           <Sparkles className="h-3 w-3 text-[#C9A227]" />
         </div>
 
-        <p className="text-[11px] uppercase tracking-[0.26em] text-[#F3E5AB]/80 pt-1">
+        <p className="text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-[#F3E5AB]/80 pt-0.5">
           Together with their families
         </p>
 
-        <h1 className="font-display text-4xl font-semibold tracking-tight text-white sm:text-6xl">
+        <h1 className="break-words font-display text-3xl font-semibold tracking-tight text-white sm:text-5xl">
           {settings.couple_names}
         </h1>
 
@@ -84,7 +84,7 @@ export default function InviteHeader({ guest, settings }: InviteHeaderProps) {
           <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#F3E5AB]/85">
             Cordially Inviting
           </p>
-          <p className="mt-1.5 font-display text-2xl font-semibold text-white sm:text-3xl">
+          <p className="mt-1.5 break-words font-display text-xl font-semibold text-white sm:text-3xl">
             Welcome, {guest.guest_name}
           </p>
           <div className="mt-3.5 flex flex-wrap items-center justify-center gap-2 text-xs">
