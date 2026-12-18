@@ -1,11 +1,23 @@
 import type { Metadata, Viewport } from 'next';
-import { Cormorant_Garamond, Plus_Jakarta_Sans } from 'next/font/google';
+import {
+  Cormorant_Garamond,
+  Great_Vibes,
+  Plus_Jakarta_Sans,
+} from 'next/font/google';
+import { LanguageProvider } from '@/lib/i18n/LanguageContext';
 import { createClient, hasSupabaseEnv } from '@/lib/supabase/server';
 import './globals.css';
 
+const greatVibes = Great_Vibes({
+  subsets: ['latin'],
+  weight: ['400'],
+  variable: '--font-script',
+  display: 'swap',
+});
+
 const cormorant = Cormorant_Garamond({
   subsets: ['latin'],
-  weight: ['500', '600', '700'],
+  weight: ['400', '500', '600', '700'],
   style: ['normal', 'italic'],
   variable: '--font-cormorant',
   display: 'swap',
@@ -60,10 +72,10 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${cormorant.variable} ${jakarta.variable} overflow-x-hidden`}
+      className={`${greatVibes.variable} ${cormorant.variable} ${jakarta.variable} overflow-x-hidden scroll-smooth`}
     >
-      <body className="min-h-screen w-full overflow-x-hidden bg-[#FAF5EC] text-[#2B1810] antialiased royal-mandala-bg selection:bg-[#6B0F1A] selection:text-[#F3E5AB]">
-        {children}
+      <body className="min-h-screen w-full overflow-x-hidden bg-[#FDFBF4] text-[#3D3A34] antialiased selection:bg-[#183D32] selection:text-[#EFE4BE]">
+        <LanguageProvider>{children}</LanguageProvider>
       </body>
     </html>
   );

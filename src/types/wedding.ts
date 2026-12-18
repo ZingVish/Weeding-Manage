@@ -85,6 +85,37 @@ export interface ExpenseRecord {
   updated_at?: string;
 }
 
+export interface CoordinatorContact {
+  name: string;
+  role: string;
+  phone: string;
+}
+
+export interface StoryMilestone {
+  year: string;
+  title: string;
+  description: string;
+}
+
+export interface GalleryPhoto {
+  url: string;
+  caption: string;
+}
+
+export type TaskStatus = 'Pending' | 'Done';
+
+export interface WeddingTaskRecord {
+  id: string;
+  title: string;
+  category: string;
+  assignee: string;
+  due_date: string | null;
+  status: TaskStatus;
+  notes: string;
+  created_at?: string;
+  updated_at?: string;
+}
+
 export interface WeddingSettings {
   id: number;
   couple_names: string;
@@ -95,6 +126,10 @@ export interface WeddingSettings {
   shagun_upi_id?: string;
   shagun_payee_name?: string;
   shagun_note?: string;
+  weather_tip?: string;
+  coordinators?: CoordinatorContact[];
+  couple_story?: StoryMilestone[];
+  gallery_photos?: GalleryPhoto[];
   updated_at?: string;
 }
 

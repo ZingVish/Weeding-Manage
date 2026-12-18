@@ -1,8 +1,10 @@
 'use client';
 
 import { useState } from 'react';
-import { HeartHandshake, Loader2, MessageSquareHeart, Send } from 'lucide-react';
+import { Loader2, Send } from 'lucide-react';
+import { useLanguage } from '@/lib/i18n/LanguageContext';
 import type { PublicWish } from '@/types/wedding';
+import { HeritageSectionHeader } from './InvitePageChrome';
 
 interface WishingWallProps {
   inviteCode: string;
@@ -25,6 +27,7 @@ export default function WishingWall({
   defaultGuestName,
   initialWishes,
 }: WishingWallProps) {
+  const { isHi } = useLanguage();
   const [guestName, setGuestName] = useState(defaultGuestName);
   const [message, setMessage] = useState('');
   const [submitting, setSubmitting] = useState(false);
@@ -82,143 +85,144 @@ export default function WishingWall({
   }
 
   return (
-    <section
-      aria-labelledby="wishing-wall-heading"
-      className="royal-card rounded-2xl p-5 sm:p-7"
-    >
-      <div className="border-b border-[#D4AF37]/30 pb-4">
-        <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#B8860B]">
-          <HeartHandshake className="h-4 w-4" />
-          <span>Blessings &amp; Wishes</span>
-        </div>
-        <h2
-          id="wishing-wall-heading"
-          className="mt-1 font-display text-2xl font-bold text-[#4A0810]"
-        >
-          Digital Wishing Wall
-        </h2>
-        <p className="mt-1 text-sm text-[#2B1810]/75">
-          Leave a heartfelt blessing for the couple. Messages are reviewed by
-          the hosts before appearing on the wall.
-        </p>
+    <div aria-labelledby="wishing-wall-heading" className="space-y-8">
+      <div id="wishing-wall-heading">
+        <HeritageSectionHeader
+          eyebrowEn="Blessings & Wishes"
+          eyebrowHi="शुभकामनाएँ एवं आशीर्वाद"
+          titleEn="Digital Wishing Wall"
+          titleHi="शुभकामना दीवार"
+          subtitleEn="Leave a heartfelt blessing for the couple. Messages appear after host review."
+          subtitleHi="नवदंपति के लिए अपनी हार्दिक शुभकामनाएँ लिखें। होस्ट द्वारा समीक्षा के बाद आपका संदेश यहाँ दिखाई देगा।"
+        />
       </div>
 
-      <form onSubmit={handleSubmit} className="mt-5 space-y-4">
-        <div>
-          <label
-            htmlFor="wish-guest-name"
-            className="block text-sm font-semibold text-[#4A0810]"
-          >
-            Your Name
-          </label>
-          <input
-            id="wish-guest-name"
-            type="text"
-            value={guestName}
-            onChange={(e) => setGuestName(e.target.value)}
-            maxLength={100}
-            required
-            className="mt-1.5 w-full rounded-xl border border-[#D4AF37]/50 bg-[#FDF8F0] px-4 py-2.5 text-sm text-[#2B1810] focus:border-[#6B0F1A] focus:outline-none"
-          />
-        </div>
-
-        <div>
-          <div className="flex items-center justify-between">
+      <div className="heritage-frame p-6 sm:p-9">
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div>
             <label
-              htmlFor="wish-message"
-              className="block text-sm font-semibold text-[#4A0810]"
+              htmlFor="wish-guest-name"
+              className="block text-[10px] font-semibold uppercase tracking-[0.18em] text-[#927741]"
             >
-              Your Blessing or Note
+              {isHi ? 'आपका नाम' : 'Your Name'}
             </label>
-            <span className="text-xs text-[#2B1810]/60">
-              {message.length}/500
-            </span>
+            <input
+              id="wish-guest-name"
+              type="text"
+              value={guestName}
+              onChange={(e) => setGuestName(e.target.value)}
+              maxLength={100}
+              required
+              className="mt-1.5 w-full border border-[#E3DAC2] bg-[#FDFBF4] px-4 py-2.5 text-sm text-[#3D3A34]"
+            />
           </div>
-          <textarea
-            id="wish-message"
-            rows={3}
-            value={message}
-            onChange={(e) => setMessage(e.target.value)}
-            maxLength={500}
-            placeholder="Wishing you a lifetime of love, laughter, and togetherness..."
-            required
-            className="mt-1.5 w-full rounded-xl border border-[#D4AF37]/50 bg-[#FDF8F0] px-4 py-3 text-sm text-[#2B1810] placeholder:text-[#2B1810]/45 focus:border-[#6B0F1A] focus:outline-none"
-          />
-        </div>
 
-        {errorMsg ? (
-          <p
-            role="alert"
-            className="rounded-xl border border-rose-300 bg-rose-50 px-4 py-2.5 text-sm text-rose-900"
-          >
-            {errorMsg}
-          </p>
-        ) : null}
-
-        {submittedNote ? (
-          <div
-            role="status"
-            className="rounded-xl border border-emerald-300 bg-emerald-50 px-4 py-3 text-sm text-emerald-950"
-          >
-            Thank you! Your blessing has been submitted and is awaiting host
-            moderation before appearing on the wall.
-          </div>
-        ) : null}
-
-        <button
-          type="submit"
-          disabled={submitting}
-          className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#6B0F1A] px-5 py-2.5 text-sm font-semibold text-[#FDF8F0] transition hover:bg-[#4A0810] disabled:opacity-70"
-        >
-          {submitting ? (
-            <>
-              <Loader2 className="h-4 w-4 animate-spin" />
-              Sending...
-            </>
-          ) : (
-            <>
-              <Send className="h-4 w-4 text-[#D4AF37]" />
-              Post Blessing
-            </>
-          )}
-        </button>
-      </form>
-
-      <div className="mt-7 space-y-3">
-        <h3 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#6B0F1A]">
-          <MessageSquareHeart className="h-4 w-4 text-[#B8860B]" />
-          Blessings from Loved Ones ({initialWishes.length})
-        </h3>
-
-        {initialWishes.length === 0 ? (
-          <p className="rounded-xl border border-dashed border-[#D4AF37]/45 bg-[#FDF8F0]/60 px-4 py-5 text-center text-sm text-[#2B1810]/70">
-            Be the first to share a blessing for the couple.
-          </p>
-        ) : (
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            {initialWishes.map((wish) => (
-              <blockquote
-                key={wish.id}
-                className="flex flex-col justify-between rounded-xl border border-[#D4AF37]/35 bg-[#FDF8F0] p-4"
+          <div>
+            <div className="flex items-center justify-between">
+              <label
+                htmlFor="wish-message"
+                className="block text-[10px] font-semibold uppercase tracking-[0.18em] text-[#927741]"
               >
-                <p className="text-sm leading-relaxed text-[#2B1810]">
-                  &ldquo;{wish.message}&rdquo;
-                </p>
-                <footer className="mt-3 flex items-center justify-between gap-2 border-t border-[#D4AF37]/20 pt-2 text-xs">
-                  <span className="font-semibold text-[#6B0F1A]">
-                    &mdash; {wish.guest_name}
-                  </span>
-                  {wish.created_at ? (
-                    <span className="text-[#2B1810]/55">
-                      {formatWishDate(wish.created_at)}
-                    </span>
-                  ) : null}
-                </footer>
-              </blockquote>
-            ))}
+                {isHi ? 'आपका आशीर्वाद या संदेश' : 'Your Blessing or Note'}
+              </label>
+              <span className="text-xs text-[#6E6A61]">
+                {message.length}/500
+              </span>
+            </div>
+            <textarea
+              id="wish-message"
+              rows={3}
+              value={message}
+              onChange={(e) => setMessage(e.target.value)}
+              maxLength={500}
+              placeholder={
+                isHi
+                  ? 'आप दोनों का जीवन प्रेम, खुशियाँ और समृद्धि से भरा रहे...'
+                  : 'Wishing you a lifetime of love, laughter, and togetherness...'
+              }
+              required
+              className="mt-1.5 w-full border border-[#E3DAC2] bg-[#FDFBF4] px-4 py-3 text-sm text-[#3D3A34] placeholder:text-[#6E6A61]/60"
+            />
           </div>
-        )}
+
+          {errorMsg ? (
+            <p
+              role="alert"
+              className="border border-rose-300 bg-rose-50 px-4 py-2.5 text-sm text-rose-900"
+            >
+              {errorMsg}
+            </p>
+          ) : null}
+
+          {submittedNote ? (
+            <div
+              role="status"
+              className="border border-emerald-300 bg-emerald-50/70 px-4 py-3 text-sm text-emerald-950"
+            >
+              {isHi
+                ? 'धन्यवाद! आपकी शुभकामना प्राप्त हो गई है और शीघ्र ही दीवार पर प्रदर्शित होगी।'
+                : 'Thank you! Your blessing has been submitted and is awaiting host moderation before appearing on the wall.'}
+            </div>
+          ) : null}
+
+          <button
+            type="submit"
+            disabled={submitting}
+            className="inline-flex items-center justify-center gap-2 border border-[#183D32] bg-[#183D32] px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#FDFBF4] transition hover:bg-[#0E221C] disabled:opacity-70 cursor-pointer"
+          >
+            {submitting ? (
+              <>
+                <Loader2 className="h-3.5 w-3.5 animate-spin text-[#D4BA7A]" />
+                {isHi ? 'भेजा जा रहा है...' : 'Sending...'}
+              </>
+            ) : (
+              <>
+                <Send className="h-3.5 w-3.5 text-[#D4BA7A]" />
+                {isHi ? 'शुभकामना भेजें' : 'Post Blessing'}
+              </>
+            )}
+          </button>
+        </form>
+
+        <div className="mt-8 border-t border-[#E6DEC8] pt-6 space-y-4">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#927741]">
+            {isHi
+              ? `प्रियजनों की शुभकामनाएँ (${initialWishes.length})`
+              : `Blessings from Loved Ones (${initialWishes.length})`}
+          </p>
+
+          {initialWishes.length === 0 ? (
+            <p className="border border-dashed border-[#E3DAC2] bg-[#FDFBF4]/70 px-4 py-6 text-center text-sm text-[#6E6A61]">
+              {isHi
+                ? 'नवदंपति के लिए पहली शुभकामना लिखें।'
+                : 'Be the first to share a blessing for the couple.'}
+            </p>
+          ) : (
+            <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+              {initialWishes.map((wish) => (
+                <blockquote
+                  key={wish.id}
+                  className="flex flex-col justify-between border border-[#E6DEC8] bg-[#FDFBF4] p-4"
+                >
+                  <p className="text-sm leading-relaxed text-[#3D3A34]">
+                    &ldquo;{wish.message}&rdquo;
+                  </p>
+                  <footer className="mt-3 flex items-center justify-between gap-2 border-t border-[#EFE8D6] pt-2 text-xs">
+                    <span className="font-semibold text-[#183D32]">
+                      &mdash; {wish.guest_name}
+                    </span>
+                    {wish.created_at ? (
+                      <span className="text-[#6E6A61]">
+                        {formatWishDate(wish.created_at)}
+                      </span>
+                    ) : null}
+                  </footer>
+                </blockquote>
+              ))}
+            </div>
+          )}
+        </div>
       </div>
-    </section>
+    </div>
   );
 }

@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useMemo, useState } from 'react';
 import {
@@ -153,41 +153,41 @@ export default function LogisticsTab({
           type="button"
           onClick={() => setFilterMode('pickup')}
           className={`royal-card rounded-2xl p-4 text-left transition cursor-pointer ${
-            filterMode === 'pickup' ? 'ring-2 ring-[#6B0F1A]' : ''
+            filterMode === 'pickup' ? 'ring-2 ring-[#183D32]' : ''
           }`}
         >
-          <div className="flex items-center justify-between text-[#6B0F1A]">
+          <div className="flex items-center justify-between text-[#183D32]">
             <span className="text-xs font-semibold uppercase">Pickups</span>
             <Car className="w-4 h-4" />
           </div>
-          <p className="mt-1 text-2xl font-bold font-display text-[#6B0F1A]">
+          <p className="mt-1 text-2xl font-bold font-display text-[#183D32]">
             {pickupCount}
           </p>
-          <p className="text-[11px] text-[#2B1810]/65">Need station/airport cab</p>
+          <p className="text-[11px] text-[#3D3A34]/65">Need station/airport cab</p>
         </button>
 
         <button
           type="button"
           onClick={() => setFilterMode('outstation')}
           className={`royal-card rounded-2xl p-4 text-left transition cursor-pointer ${
-            filterMode === 'outstation' ? 'ring-2 ring-[#6B0F1A]' : ''
+            filterMode === 'outstation' ? 'ring-2 ring-[#183D32]' : ''
           }`}
         >
-          <div className="flex items-center justify-between text-[#B8860B]">
+          <div className="flex items-center justify-between text-[#927741]">
             <span className="text-xs font-semibold uppercase">Outstation</span>
             <MapPin className="w-4 h-4" />
           </div>
-          <p className="mt-1 text-2xl font-bold font-display text-[#2B1810]">
+          <p className="mt-1 text-2xl font-bold font-display text-[#3D3A34]">
             {outstationCount}
           </p>
-          <p className="text-[11px] text-[#2B1810]/65">Travelling guests</p>
+          <p className="text-[11px] text-[#3D3A34]/65">Travelling guests</p>
         </button>
 
         <button
           type="button"
           onClick={() => setFilterMode('rooms')}
           className={`royal-card rounded-2xl p-4 text-left transition cursor-pointer ${
-            filterMode === 'rooms' ? 'ring-2 ring-[#6B0F1A]' : ''
+            filterMode === 'rooms' ? 'ring-2 ring-[#183D32]' : ''
           }`}
         >
           <div className="flex items-center justify-between text-emerald-700">
@@ -197,7 +197,7 @@ export default function LogisticsTab({
           <p className="mt-1 text-2xl font-bold font-display text-emerald-700">
             {roomsAssignedCount}
           </p>
-          <p className="text-[11px] text-[#2B1810]/65">Synced to guest invite</p>
+          <p className="text-[11px] text-[#3D3A34]/65">Synced to guest invite</p>
         </button>
       </div>
 
@@ -217,13 +217,13 @@ export default function LogisticsTab({
       {/* Search & Filter */}
       <div className="royal-card rounded-2xl p-4 flex flex-col sm:flex-row gap-3 sm:items-center justify-between">
         <div className="relative flex-1">
-          <Search className="w-4 h-4 text-[#2B1810]/45 absolute left-3 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-[#3D3A34]/45 absolute left-3 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search by guest, room, or coordinator note..."
-            className="w-full pl-9 pr-3 py-2 rounded-xl border border-[#D4AF37]/40 bg-[#FDF8F0]/60 text-sm focus:outline-none focus:ring-2 focus:ring-[#D4AF37]"
+            className="w-full pl-9 pr-3 py-2 rounded-xl border border-[#D4BA7A]/40 bg-[#FDFBF4]/60 text-sm focus:outline-none focus:ring-2 focus:ring-[#D4BA7A]"
           />
         </div>
         <div className="flex flex-wrap gap-1.5 text-xs">
@@ -241,8 +241,8 @@ export default function LogisticsTab({
               onClick={() => setFilterMode(tab.id)}
               className={`px-3 py-1.5 rounded-full border font-medium cursor-pointer ${
                 filterMode === tab.id
-                  ? 'bg-[#6B0F1A] text-white border-[#6B0F1A]'
-                  : 'bg-white text-[#2B1810]/75 border-[#D4AF37]/35 hover:bg-[#FDF8F0]'
+                  ? 'bg-[#183D32] text-white border-[#183D32]'
+                  : 'bg-white text-[#3D3A34]/75 border-[#D4BA7A]/35 hover:bg-[#FDFBF4]'
               }`}
             >
               {tab.label}
@@ -253,7 +253,7 @@ export default function LogisticsTab({
 
       {/* Logistics Cards */}
       {filteredGuests.length === 0 ? (
-        <div className="royal-card rounded-2xl p-8 text-center text-sm text-[#2B1810]/60">
+        <div className="royal-card rounded-2xl p-8 text-center text-sm text-[#3D3A34]/60">
           No guests in this logistics view. Switch to &ldquo;All Guests&rdquo; to
           assign rooms to any guest.
         </div>
@@ -266,14 +266,14 @@ export default function LogisticsTab({
 
             return (
               <div key={guest.id} className="royal-card rounded-2xl p-4 sm:p-5">
-                <div className="flex flex-wrap items-start justify-between gap-2 pb-3 border-b border-[#D4AF37]/20">
+                <div className="flex flex-wrap items-start justify-between gap-2 pb-3 border-b border-[#D4BA7A]/20">
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
-                      <h3 className="font-bold text-[#6B0F1A]">
+                      <h3 className="font-bold text-[#183D32]">
                         {guest.guest_name}
                       </h3>
-                      <span className="text-xs text-[#2B1810]/65">
-                        ({guest.confirmed_pax || guest.max_pax} pax · {guest.side})
+                      <span className="text-xs text-[#3D3A34]/65">
+                        ({guest.confirmed_pax || guest.max_pax} pax Â· {guest.side})
                       </span>
                       {arrival.pickup_needed && (
                         <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200">
@@ -281,12 +281,12 @@ export default function LogisticsTab({
                         </span>
                       )}
                     </div>
-                    <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-xs text-[#2B1810]/70">
-                      <span>Phone: {guest.phone || '—'}</span>
+                    <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-xs text-[#3D3A34]/70">
+                      <span>Phone: {guest.phone || 'â€”'}</span>
                       <span>
                         Travel:{' '}
                         {arrival.is_outstation
-                          ? `${arrival.travel_mode || 'Outstation'} · ${
+                          ? `${arrival.travel_mode || 'Outstation'} Â· ${
                               arrival.arrival_datetime || 'Time TBD'
                             }`
                           : 'Local / Not outstation'}
@@ -297,7 +297,7 @@ export default function LogisticsTab({
 
                 <div className="mt-3 grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
                   <div className="md:col-span-5">
-                    <label className="block text-xs font-semibold text-[#2B1810]/75 mb-1">
+                    <label className="block text-xs font-semibold text-[#3D3A34]/75 mb-1">
                       Hotel & Room Assignment (Shown on Guest Invite)
                     </label>
                     <input
@@ -307,11 +307,11 @@ export default function LogisticsTab({
                         updateDraft(guest, { hotel_room: e.target.value })
                       }
                       placeholder="e.g., Taj Lake Palace - Room 204"
-                      className="w-full px-3 py-2 rounded-xl border border-[#D4AF37]/40 bg-[#FDF8F0]/50 text-sm focus:outline-none focus:ring-2 focus:ring-[#D4AF37]"
+                      className="w-full px-3 py-2 rounded-xl border border-[#D4BA7A]/40 bg-[#FDFBF4]/50 text-sm focus:outline-none focus:ring-2 focus:ring-[#D4BA7A]"
                     />
                   </div>
                   <div className="md:col-span-5">
-                    <label className="block text-xs font-semibold text-[#2B1810]/75 mb-1">
+                    <label className="block text-xs font-semibold text-[#3D3A34]/75 mb-1">
                       Cab & Coordinator Notes
                     </label>
                     <input
@@ -323,7 +323,7 @@ export default function LogisticsTab({
                         })
                       }
                       placeholder="e.g., Driver Ramesh (+91 98xxx) - Udaipur Airport 2PM"
-                      className="w-full px-3 py-2 rounded-xl border border-[#D4AF37]/40 bg-[#FDF8F0]/50 text-sm focus:outline-none focus:ring-2 focus:ring-[#D4AF37]"
+                      className="w-full px-3 py-2 rounded-xl border border-[#D4BA7A]/40 bg-[#FDFBF4]/50 text-sm focus:outline-none focus:ring-2 focus:ring-[#D4BA7A]"
                     />
                   </div>
                   <div className="md:col-span-2 flex justify-end">
@@ -331,7 +331,7 @@ export default function LogisticsTab({
                       type="button"
                       disabled={isSaving}
                       onClick={() => handleSave(guest)}
-                      className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-[#6B0F1A] text-white text-sm font-medium hover:bg-[#4A0810] disabled:opacity-60 cursor-pointer"
+                      className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-[#183D32] text-white text-sm font-medium hover:bg-[#0E221C] disabled:opacity-60 cursor-pointer"
                     >
                       {isSaving ? (
                         <Loader2 className="w-4 h-4 animate-spin" />

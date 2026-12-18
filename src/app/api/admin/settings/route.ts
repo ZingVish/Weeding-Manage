@@ -121,6 +121,74 @@ export async function PATCH(request: Request) {
     updates.shagun_note = String(body.shagun_note).trim();
   }
 
+  if (body.weather_tip !== undefined) {
+    updates.weather_tip = String(body.weather_tip).trim();
+  }
+
+  if (body.coordinators !== undefined) {
+    if (!Array.isArray(body.coordinators)) {
+      return NextResponse.json(
+        { error: 'coordinators must be an array.' },
+        { status: 400 }
+      );
+    }
+    updates.coordinators = body.coordinators
+      .filter((c): c is Record<string, unknown> => Boolean(c && typeof c === 'object'))
+      .map((c) => ({
+        name: String(c.name ?? '').trim(),
+        role: String(c.role ?? '').trim(),
+        phone: String(c.phone ?? '').trim(),
+      }))
+      .filter((c) => c.name && c.phone)
+      .slice(0, 12);
+  }
+
+  if (body.couple_story !== undefined) {
+    if (!Array.isArray(body.couple_story)) {
+      return NextResponse.json(
+        { error: 'couple_story must be an array.' },
+        { status: 400 }
+      );
+    }
+    updates.couple_story = body.couple_story
+      .filter((s): s is Record<string, unknown> => Boolean(s && typeof s === 'object'))
+      .map((s) => ({
+        year: String(s.year ?? '').trim(),
+        title: String(s.title ?? '').trim(),
+        description: String(s.description ?? '').trim(),
+      }))
+      .filter((s) => s.title)
+      .slice(0, 12);
+  }
+
+  if (body.gallery_photos !== undefined) {
+    if (!Array.isArray(body.gallery_photos)) {
+      return NextResponse.json(
+        { error: 'gallery_photos must be an array.' },
+        { status: 400 }
+      );
+    }
+    const cleanPhotos: Array<{ url: string; caption: string }> = [];
+    for (const item of body.gallery_photos) {
+      if (!item || typeof item !== 'object') continue;
+      const rec = item as Record<string, unknown>;
+      const rawUrl = String(rec.url ?? '').trim();
+      if (!rawUrl) continue;
+      const safeUrl = sanitizeHttpUrl(rawUrl);
+      if (!safeUrl) {
+        return NextResponse.json(
+          { error: 'Every gallery photo URL must be a valid http(s) URL.' },
+          { status: 400 }
+        );
+      }
+      cleanPhotos.push({
+        url: safeUrl,
+        caption: String(rec.caption ?? '').trim(),
+      });
+    }
+    updates.gallery_photos = cleanPhotos.slice(0, 20);
+  }
+
   const { data, error } = await auth.supabase
     .from('wedding_settings')
     .upsert(updates, { onConflict: 'id' })

@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { Camera, ExternalLink, QrCode } from 'lucide-react';
 import QRCode from 'qrcode';
 import { sanitizeHttpUrl } from '@/lib/domain/invite';
+import { useLanguage } from '@/lib/i18n/LanguageContext';
 
 interface PhotoUploadSectionProps {
   photoUploadUrl: string;
@@ -15,6 +16,7 @@ export default function PhotoUploadSection({
   photoUploadUrl,
   coupleNames,
 }: PhotoUploadSectionProps) {
+  const { isHi } = useLanguage();
   const safeUrl = sanitizeHttpUrl(photoUploadUrl);
   const [qrDataUrl, setQrDataUrl] = useState<string>('');
 
@@ -26,11 +28,11 @@ export default function PhotoUploadSection({
     }
 
     QRCode.toDataURL(safeUrl, {
-      width: 180,
+      width: 170,
       margin: 2,
       color: {
-        dark: '#4A0810',
-        light: '#FDF8F0',
+        dark: '#0E221C',
+        light: '#FDFBF4',
       },
     })
       .then((dataUrl) => {
@@ -45,74 +47,79 @@ export default function PhotoUploadSection({
     };
   }, [safeUrl]);
 
+  if (!safeUrl) {
+    return null;
+  }
+
   return (
-    <section
+    <div
       aria-labelledby="photo-upload-heading"
-      className="royal-card rounded-2xl p-5 sm:p-7"
+      className="heritage-frame p-6 sm:p-9"
     >
       <div className="flex flex-col items-center gap-6 sm:flex-row sm:items-center sm:justify-between">
         <div className="space-y-3 text-center sm:text-left">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#D4AF37]/45 bg-[#FDF8F0] px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-[#800020]">
-            <Camera className="h-3.5 w-3.5 text-[#B8860B]" />
-            <span>Candid Moments</span>
-          </div>
-
-          <h2
-            id="photo-upload-heading"
-            className="font-display text-2xl font-bold text-[#4A0810]"
-          >
-            Share Your Wedding Photos
-          </h2>
-
-          <p className="max-w-md text-sm leading-relaxed text-[#2B1810]/80">
-            Capture the smiles, dance moves, and candid moments of{' '}
-            <span className="font-semibold text-[#4A0810]">{coupleNames}</span>
-            &apos;s celebration. Upload directly to our shared album — no login
-            required.
+          <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#927741]">
+            {isHi ? 'यादगार पल' : 'Candid Moments'}
           </p>
 
-          {safeUrl ? (
-            <div className="pt-1">
-              <a
-                href={safeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#6B0F1A] px-5 py-3 text-sm font-semibold text-[#FDF8F0] shadow-sm transition hover:bg-[#4A0810]"
-              >
-                <Camera className="h-4 w-4 text-[#D4AF37]" />
-                Upload Candid Photos &amp; Videos
-                <ExternalLink className="h-3.5 w-3.5 opacity-80" />
-              </a>
-            </div>
-          ) : (
-            <p className="rounded-xl border border-[#D4AF37]/35 bg-[#FDF8F0] px-4 py-2.5 text-sm text-[#6B0F1A]">
-              Shared photo album link will be updated soon by the hosts.
-            </p>
-          )}
+          <h3
+            id="photo-upload-heading"
+            className="font-display text-2xl sm:text-3xl font-medium text-[#183D32]"
+          >
+            {isHi ? 'शादी की तस्वीरें साझा करें' : 'Share Your Wedding Photos'}
+          </h3>
+
+          <p className="max-w-md text-sm leading-relaxed text-[#6E6A61]">
+            {isHi ? (
+              <>
+                <span className="font-semibold text-[#183D32]">{coupleNames}</span>{' '}
+                के शुभ समारोह की यादगार तस्वीरें और वीडियो हमारे साझा एल्बम में बिना लॉगिन के अपलोड करें।
+              </>
+            ) : (
+              <>
+                Capture the smiles and candid moments of{' '}
+                <span className="font-semibold text-[#183D32]">{coupleNames}</span>
+                &apos;s celebration. Upload directly to our shared album — no
+                login required.
+              </>
+            )}
+          </p>
+
+          <div className="pt-1">
+            <a
+              href={safeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 border border-[#183D32] bg-[#183D32] px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#FDFBF4] transition hover:bg-[#0E221C]"
+            >
+              <Camera className="h-3.5 w-3.5 text-[#D4BA7A]" />
+              {isHi
+                ? 'फोटो और वीडियो अपलोड करें'
+                : 'Upload Photos & Videos'}
+              <ExternalLink className="h-3 w-3 opacity-80" />
+            </a>
+          </div>
         </div>
 
-        {safeUrl ? (
-          <div className="flex shrink-0 flex-col items-center rounded-2xl border border-[#D4AF37]/45 bg-[#FDF8F0] p-3.5">
-            {qrDataUrl ? (
-              <Image
-                src={qrDataUrl}
-                alt={`QR code to upload photos for ${coupleNames}`}
-                width={152}
-                height={152}
-                unoptimized
-                className="rounded-lg"
-              />
-            ) : (
-              <div className="flex h-[152px] w-[152px] items-center justify-center rounded-lg border border-dashed border-[#D4AF37]/60 text-[#6B0F1A]/60">
-                <QrCode className="h-10 w-10" />
-              </div>
-            )}
-            <span className="mt-2 text-[11px] font-semibold uppercase tracking-wider text-[#6B0F1A]">
-              Scan to Upload
-            </span>
-          </div>
-        ) : null}
+        <div className="flex shrink-0 flex-col items-center border border-[#E3DAC2] bg-[#FDFBF4] p-3.5">
+          {qrDataUrl ? (
+            <Image
+              src={qrDataUrl}
+              alt={`QR code to upload photos for ${coupleNames}`}
+              width={148}
+              height={148}
+              unoptimized
+            />
+          ) : (
+            <div className="flex h-[148px] w-[148px] items-center justify-center border border-dashed border-[#D4BA7A] text-[#927741]/50">
+              <QrCode className="h-9 w-9" />
+            </div>
+          )}
+          <span className="mt-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#183D32]">
+            {isHi ? 'अपलोड करने के लिए स्कैन करें' : 'Scan to Upload'}
+          </span>
+        </div>
       </div>
-    </section>
+    </div>
   );
 }

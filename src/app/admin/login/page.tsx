@@ -44,39 +44,40 @@ function AdminLoginForm() {
   }
 
   return (
-    <div className="royal-card rounded-[2rem] max-w-md w-full overflow-hidden animate-royal-fade-up">
-      <div className="h-1.5 w-full royal-gold-shimmer" />
-
-      <div className="royal-hero-pattern px-7 py-8 text-center text-[#FAF5EC] relative">
-        <div className="pointer-events-none absolute inset-3 rounded-2xl border border-[#C9A227]/20" />
-        <div className="relative z-10 space-y-2">
-          <div className="w-12 h-12 rounded-2xl bg-white/10 border border-[#C9A227]/45 text-[#E6C667] flex items-center justify-center mx-auto shadow-inner">
-            <Crown className="w-6 h-6" />
+    <div className="heritage-frame max-w-md w-full overflow-hidden animate-royal-fade-up">
+      <div className="emerald-band px-7 py-9 text-center text-[#FDFBF4] relative">
+        <div className="pointer-events-none absolute inset-3 border border-[#D4BA7A]/25" />
+        <div className="relative z-10 space-y-2.5">
+          <div className="w-11 h-11 border border-[#D4BA7A]/45 bg-[#0B221B]/60 text-[#D4BA7A] flex items-center justify-center mx-auto">
+            <Crown className="w-5 h-5" />
           </div>
-          <h1 className="text-3xl font-semibold text-white font-display pt-1">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#CBB57C] pt-1">
+            Wedding Command Center
+          </p>
+          <h1 className="text-4xl font-script text-[#EFE4BE]">
             Host &amp; Admin Portal
           </h1>
-          <p className="text-xs text-[#F3E5AB]/80 max-w-xs mx-auto leading-relaxed">
-            Sign in to manage guests, event permissions, rooms, Shagun, and
-            wedding budget
+          <p className="text-xs text-[#E6E2D5]/75 max-w-xs mx-auto leading-relaxed">
+            Sign in to manage guests, event permissions, rooms, Shagun,
+            checklist, and budget
           </p>
         </div>
       </div>
 
-      <div className="p-6 sm:p-8">
+      <div className="p-6 sm:p-8 bg-white">
         <form onSubmit={handleSubmit} className="space-y-4">
           {error && (
-            <div className="rounded-xl bg-rose-50 border border-rose-200 px-3.5 py-2.5 text-xs sm:text-sm text-rose-800">
+            <div className="border border-rose-300 bg-rose-50 px-3.5 py-2.5 text-xs sm:text-sm text-rose-800">
               {error}
             </div>
           )}
 
           <div>
-            <label className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#5A0B15] mb-1.5">
+            <label className="block text-[10px] font-semibold uppercase tracking-[0.18em] text-[#927741] mb-1.5">
               Admin Email
             </label>
             <div className="relative">
-              <Mail className="w-4 h-4 text-[#9E7B16] absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <Mail className="w-4 h-4 text-[#927741] absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 required
                 type="email"
@@ -84,17 +85,17 @@ function AdminLoginForm() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="host@example.com"
-                className="w-full pl-10 pr-3.5 py-3 rounded-xl border border-[#C9A227]/40 bg-[#FAF5EC]/70 text-sm transition"
+                className="w-full pl-10 pr-3.5 py-3 border border-[#E3DAC2] bg-[#FDFBF4] text-sm transition"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#5A0B15] mb-1.5">
+            <label className="block text-[10px] font-semibold uppercase tracking-[0.18em] text-[#927741] mb-1.5">
               Password
             </label>
             <div className="relative">
-              <Lock className="w-4 h-4 text-[#9E7B16] absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <Lock className="w-4 h-4 text-[#927741] absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 required
                 type="password"
@@ -102,7 +103,7 @@ function AdminLoginForm() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full pl-10 pr-3.5 py-3 rounded-xl border border-[#C9A227]/40 bg-[#FAF5EC]/70 text-sm transition"
+                className="w-full pl-10 pr-3.5 py-3 border border-[#E3DAC2] bg-[#FDFBF4] text-sm transition"
               />
             </div>
           </div>
@@ -110,11 +111,11 @@ function AdminLoginForm() {
           <button
             type="submit"
             disabled={loading}
-            className="inline-flex w-full items-center justify-center gap-2 py-3.5 rounded-xl bg-gradient-to-r from-[#5A0B15] via-[#6B0F1A] to-[#7D1220] text-[#FAF5EC] font-semibold text-sm shadow-lg shadow-[#6B0F1A]/20 hover:brightness-110 transition disabled:opacity-60 cursor-pointer"
+            className="inline-flex w-full items-center justify-center gap-2 py-3.5 border border-[#183D32] bg-[#183D32] text-[#FDFBF4] text-xs font-semibold uppercase tracking-[0.2em] hover:bg-[#0E221C] transition disabled:opacity-60 cursor-pointer"
           >
             {loading ? (
               <>
-                <Loader2 className="w-4 h-4 animate-spin text-[#E6C667]" />
+                <Loader2 className="w-4 h-4 animate-spin text-[#D4BA7A]" />
                 <span>Signing In...</span>
               </>
             ) : (
@@ -123,12 +124,12 @@ function AdminLoginForm() {
           </button>
         </form>
 
-        <div className="mt-6 pt-4 border-t border-[#C9A227]/20 text-center">
+        <div className="mt-6 pt-4 border-t border-[#EFE8D6] text-center">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#6B0F1A]/80 hover:text-[#3D070E] transition"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#183D32] hover:underline"
           >
-            <ArrowLeft className="w-3.5 h-3.5 text-[#9E7B16]" />
+            <ArrowLeft className="w-3.5 h-3.5 text-[#927741]" />
             Return to Guest Invitation Lookup
           </Link>
         </div>
@@ -139,10 +140,11 @@ function AdminLoginForm() {
 
 export default function AdminLoginPage() {
   return (
-    <main className="min-h-screen flex items-center justify-center p-4 bg-[#FAF5EC] royal-mandala-bg">
+    <main className="emerald-band relative min-h-screen flex items-center justify-center p-4">
+      <div className="pointer-events-none fixed inset-3 sm:inset-5 border border-[#D4BA7A]/30" />
       <Suspense
         fallback={
-          <div className="royal-card rounded-3xl max-w-md w-full p-8 text-center text-sm text-[#23140E]/70">
+          <div className="heritage-frame max-w-md w-full p-8 text-center text-sm text-[#6E6A61]">
             Loading sign-in form...
           </div>
         }

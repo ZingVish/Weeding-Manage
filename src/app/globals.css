@@ -1,28 +1,31 @@
 @import "tailwindcss";
 
 @theme {
-  --color-royal-maroon: #6B0F1A;
-  --color-royal-maroon-deep: #3D070E;
-  --color-royal-burgundy: #800020;
-  --color-royal-gold: #C9A227;
-  --color-royal-gold-dark: #9E7B16;
-  --color-royal-gold-light: #F3E5AB;
-  --color-royal-cream: #FAF5EC;
-  --color-royal-cream-dark: #F1E6D2;
-  --color-royal-espresso: #23140E;
+  --color-royal-maroon: #183D32;
+  --color-royal-maroon-deep: #0B221B;
+  --color-royal-burgundy: #143329;
+  --color-royal-gold: #D4BA7A;
+  --color-royal-gold-dark: #927741;
+  --color-royal-gold-light: #EFE4BE;
+  --color-royal-cream: #FDFBF4;
+  --color-royal-cream-dark: #EBF0EA;
+  --color-royal-espresso: #3D3A34;
+  --font-script: var(--font-script), "Georgia", cursive;
   --font-serif: var(--font-cormorant), "Georgia", "Cambria", serif;
   --font-sans: var(--font-jakarta), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
 :root {
-  --royal-maroon: #6B0F1A;
-  --royal-maroon-deep: #3D070E;
-  --royal-burgundy: #800020;
-  --royal-gold: #C9A227;
-  --royal-gold-dark: #9E7B16;
-  --royal-cream: #FAF5EC;
-  --royal-cream-dark: #F1E6D2;
-  --royal-espresso: #23140E;
+  --emerald-deep: #0B221B;
+  --emerald-mid: #183D32;
+  --emerald-nav: #0E221C;
+  --gold-champagne: #D4BA7A;
+  --gold-glow: #EFE4BE;
+  --gold-antique: #927741;
+  --ivory-warm: #FDFBF4;
+  --sage-soft: #EBF0EA;
+  --ink-body: #3D3A34;
+  --ink-muted: #6E6A61;
 }
 
 html,
@@ -32,8 +35,8 @@ body {
 }
 
 body {
-  background-color: var(--royal-cream);
-  color: var(--royal-espresso);
+  background-color: var(--ivory-warm);
+  color: var(--ink-body);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -51,7 +54,11 @@ body {
 
 h1, h2, h3, .font-display {
   font-family: var(--font-serif);
-  letter-spacing: -0.01em;
+}
+
+.font-script {
+  font-family: var(--font-script), var(--font-serif), serif;
+  font-weight: 400;
 }
 
 @keyframes royalFadeUp {
@@ -65,78 +72,97 @@ h1, h2, h3, .font-display {
   }
 }
 
-@keyframes royalShimmer {
-  0% {
-    background-position: -200% 0;
-  }
-  100% {
-    background-position: 200% 0;
-  }
+.animate-royal-fade-up {
+  animation: royalFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.animate-royal-fade-up {
-  animation: royalFadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+/* Deep Emerald Velvet Band (Hero, Countdown, Footer) */
+.emerald-band {
+  background: radial-gradient(
+    ellipse at 50% 25%,
+    #1B4538 0%,
+    #123127 45%,
+    #0B221B 100%
+  );
+  color: #E6E2D5;
+}
+
+/* Warm Ivory Band */
+.ivory-band {
+  background-color: #FDFBF4;
+  color: #3D3A34;
+}
+
+/* Soft Sage-Ivory Band (Events / Celebrations) */
+.sage-band {
+  background-color: #EBF0EA;
+  color: #3D3A34;
+}
+
+/* Editorial Double-Inset Hairline Card (no heavy shadow, crisp luxury) */
+.heritage-frame {
+  position: relative;
+  background-color: #FFFFFF;
+  border: 1px solid #E3DAC2;
+  outline: 1px solid #EFE8D6;
+  outline-offset: -6px;
+}
+
+/* Keep legacy royal-card clean for Admin Dashboard */
+.royal-card {
+  background-color: #FFFFFF;
+  border: 1px solid #E6DEC8;
+  box-shadow: 0 2px 14px -6px rgba(11, 34, 27, 0.08);
+}
+
+.royal-card-hover {
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.royal-card-hover:hover {
+  border-color: #C9AE6A;
+  box-shadow: 0 8px 24px -10px rgba(11, 34, 27, 0.14);
+}
+
+.royal-hero-pattern {
+  background: radial-gradient(
+    ellipse at 50% 20%,
+    #1B4538 0%,
+    #123127 50%,
+    #0B221B 100%
+  );
 }
 
 .royal-gold-shimmer {
   background: linear-gradient(
     90deg,
-    #9E7B16 0%,
-    #C9A227 30%,
-    #F6E8B1 50%,
-    #C9A227 70%,
-    #9E7B16 100%
+    #927741 0%,
+    #D4BA7A 35%,
+    #EFE4BE 50%,
+    #D4BA7A 65%,
+    #927741 100%
   );
-  background-size: 200% auto;
-  animation: royalShimmer 7s linear infinite;
 }
 
-.royal-card {
-  background-color: rgba(255, 255, 255, 0.96);
-  border: 1px solid rgba(201, 162, 39, 0.24);
-  box-shadow:
-    0 1px 2px rgba(61, 7, 14, 0.04),
-    0 10px 30px -12px rgba(61, 7, 14, 0.1);
-  transition: box-shadow 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
-}
-
-.royal-card-hover:hover {
-  border-color: rgba(201, 162, 39, 0.48);
-  box-shadow:
-    0 2px 6px rgba(61, 7, 14, 0.06),
-    0 18px 38px -14px rgba(61, 7, 14, 0.16);
-}
-
-.royal-mandala-bg {
-  background-color: #FAF5EC;
-  background-image:
-    radial-gradient(circle at 12% 10%, rgba(201, 162, 39, 0.11) 0%, transparent 42%),
-    radial-gradient(circle at 88% 18%, rgba(107, 15, 26, 0.06) 0%, transparent 40%),
-    radial-gradient(circle at 50% 95%, rgba(201, 162, 39, 0.08) 0%, transparent 48%);
-}
-
-.royal-hero-pattern {
-  background-image:
-    radial-gradient(circle at 50% 0%, rgba(243, 229, 171, 0.16) 0%, transparent 55%),
-    radial-gradient(circle at 15% 85%, rgba(201, 162, 39, 0.12) 0%, transparent 45%),
-    radial-gradient(circle at 85% 85%, rgba(201, 162, 39, 0.12) 0%, transparent 45%),
-    linear-gradient(165deg, #5A0B15 0%, #440710 52%, #2F040A 100%);
-}
-
-.royal-divider {
+/* Delicate 4-point star hairline divider */
+.heritage-divider {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.75rem;
+  gap: 0.85rem;
 }
 
-.royal-divider::before,
-.royal-divider::after {
+.heritage-divider::before,
+.heritage-divider::after {
   content: "";
   height: 1px;
-  flex: 1;
-  max-width: 5.5rem;
-  background: linear-gradient(90deg, transparent, rgba(201, 162, 39, 0.65), transparent);
+  width: 3.75rem;
+  background: linear-gradient(90deg, transparent, rgba(212, 186, 122, 0.75), transparent);
+}
+
+.heritage-divider-dark::before,
+.heritage-divider-dark::after {
+  background: linear-gradient(90deg, transparent, rgba(146, 119, 65, 0.55), transparent);
 }
 
 .no-scrollbar::-webkit-scrollbar {
@@ -148,11 +174,10 @@ h1, h2, h3, .font-display {
   scrollbar-width: none;
 }
 
-/* Smooth focus ring for all form controls */
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
   outline: none;
-  border-color: #6B0F1A;
-  box-shadow: 0 0 0 3px rgba(107, 15, 26, 0.12);
+  border-color: #183D32;
+  box-shadow: 0 0 0 2px rgba(24, 61, 50, 0.14);
 }

@@ -3,16 +3,9 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import {
-  ArrowRight,
-  CalendarHeart,
-  KeyRound,
-  Loader2,
-  Lock,
-  MapPin,
-  Sparkles,
-} from 'lucide-react';
+import { ArrowUpRight, Loader2, Lock } from 'lucide-react';
 import { normalizeInviteCode } from '@/lib/domain/invite';
+import { LanguageToggle, useLanguage } from '@/lib/i18n/LanguageContext';
 
 interface HomeInviteLookupProps {
   coupleNames: string;
@@ -20,14 +13,14 @@ interface HomeInviteLookupProps {
   venueCity: string;
 }
 
-function formatWeddingDate(dateStr: string): string {
+function formatWeddingDate(dateStr: string, isHi: boolean): string {
   const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec((dateStr || '').trim());
   if (!match) return dateStr;
   const year = Number(match[1]);
   const month = Number(match[2]) - 1;
   const day = Number(match[3]);
   const dt = new Date(Date.UTC(year, month, day));
-  return dt.toLocaleDateString('en-IN', {
+  return dt.toLocaleDateString(isHi ? 'hi-IN' : 'en-IN', {
     day: 'numeric',
     month: 'long',
     year: 'numeric',
@@ -35,27 +28,15 @@ function formatWeddingDate(dateStr: string): string {
   });
 }
 
-function getDaysUntilWedding(dateStr: string): number | null {
-  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec((dateStr || '').trim());
-  if (!match) return null;
-  const target = Date.UTC(
-    Number(match[1]),
-    Number(match[2]) - 1,
-    Number(match[3])
-  );
-  const diff = Math.ceil((target - Date.now()) / (1000 * 60 * 60 * 24));
-  return diff > 0 ? diff : null;
-}
-
-function renderCoupleHeading(names: string) {
+function renderStackedCouple(names: string) {
   const parts = names.split(/\s*&\s*/);
   if (parts.length === 2 && parts[0] && parts[1]) {
     return (
-      <>
-        {parts[0]}{' '}
-        <span className="italic font-medium text-[#E6C667]">&amp;</span>{' '}
-        {parts[1]}
-      </>
+      <span className="flex flex-col items-center leading-[1.08]">
+        <span>{parts[0]}</span>
+        <span className="text-3xl sm:text-4xl text-[#D4BA7A]/85 my-1">&amp;</span>
+        <span>{parts[1]}</span>
+      </span>
     );
   }
   return names;
@@ -67,17 +48,22 @@ export default function HomeInviteLookup({
   venueCity,
 }: HomeInviteLookupProps) {
   const router = useRouter();
+  const { isHi } = useLanguage();
   const [inviteCode, setInviteCode] = useState('');
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [navigating, setNavigating] = useState(false);
-  const daysLeft = getDaysUntilWedding(weddingDate);
-  const formattedDate = formatWeddingDate(weddingDate);
+
+  const formattedDate = formatWeddingDate(weddingDate, isHi);
 
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const normalized = normalizeInviteCode(inviteCode);
     if (!normalized) {
-      setErrorMsg('Please enter your personal invite code.');
+      setErrorMsg(
+        isHi
+          ? 'कृपया अपना व्यक्तिगत निमंत्रण कोड दर्ज करें।'
+          : 'Please enter your personal invite code.'
+      );
       return;
     }
     setErrorMsg(null);
@@ -86,137 +72,96 @@ export default function HomeInviteLookup({
   }
 
   return (
-    <main className="mx-auto flex min-h-screen w-full max-w-xl flex-col items-center justify-center px-3.5 py-6 sm:px-6 sm:py-12">
-      <div className="royal-card relative w-full overflow-hidden rounded-3xl sm:rounded-[2rem] border-[#C9A227]/40 bg-white animate-royal-fade-up">
-        <div className="h-1.5 w-full royal-gold-shimmer" />
+    <main className="emerald-band relative flex min-h-screen w-full flex-col items-center justify-center px-5 py-10 sm:px-8">
+      {/* Thin 1px antique gold perimeter frame */}
+      <div className="pointer-events-none fixed inset-3 sm:inset-5 border border-[#D4BA7A]/35" />
 
-        {/* Velvet Royal Hero */}
-        <div className="royal-hero-pattern relative px-5 py-8 text-center text-[#FAF5EC] sm:px-12 sm:py-12">
-          <div className="pointer-events-none absolute inset-2.5 sm:inset-3.5 rounded-2xl sm:rounded-[1.35rem] border border-[#C9A227]/25" />
-          <div className="pointer-events-none absolute inset-4 sm:inset-5 rounded-xl sm:rounded-[1.1rem] border border-[#C9A227]/12" />
+      {/* Top-right Language Switch */}
+      <div className="fixed right-6 top-6 sm:right-9 sm:top-9 z-20">
+        <LanguageToggle variant="hero" />
+      </div>
 
-          <div className="relative z-10 space-y-3 sm:space-y-4">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#C9A227]/40 bg-black/25 px-3.5 py-1 text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.22em] text-[#F3E5AB] backdrop-blur-sm">
-              <Sparkles className="h-3 w-3 text-[#C9A227]" />
-              <span>Shubh Vivah</span>
-              <Sparkles className="h-3 w-3 text-[#C9A227]" />
-            </div>
+      <div className="relative z-10 mx-auto w-full max-w-[420px] text-center space-y-6 animate-royal-fade-up py-6">
+        <p className="text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.28em] text-[#CBB57C]">
+          {isHi ? '॥ श्री गणेशाय नमः ॥' : 'SHUBH VIVAH · A UNION OF TWO FAMILIES'}
+        </p>
 
-            <div className="pt-0.5">
-              <p className="text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-[#F3E5AB]/75">
-                The Wedding Celebration of
-              </p>
-              <h1 className="mt-1.5 break-words font-display text-3xl sm:text-5xl font-semibold tracking-tight text-white">
-                {renderCoupleHeading(coupleNames)}
-              </h1>
-            </div>
+        <h1 className="font-script text-6xl sm:text-7xl text-[#EFE4BE] drop-shadow-[0_2px_18px_rgba(212,186,122,0.22)]">
+          {renderStackedCouple(coupleNames)}
+        </h1>
 
-            <div className="royal-divider py-1">
-              <span className="h-1.5 w-1.5 rotate-45 bg-[#C9A227]" />
-            </div>
-
-            {(formattedDate || venueCity) && (
-              <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs sm:text-sm text-[#F3E5AB]/95">
-                {formattedDate ? (
-                  <span className="inline-flex items-center gap-1.5">
-                    <CalendarHeart className="h-4 w-4 text-[#C9A227]" />
-                    {formattedDate}
-                  </span>
-                ) : null}
-                {formattedDate && venueCity ? (
-                  <span className="hidden sm:inline text-[#C9A227]/50">•</span>
-                ) : null}
-                {venueCity ? (
-                  <span className="inline-flex items-center gap-1.5">
-                    <MapPin className="h-4 w-4 text-[#C9A227]" />
-                    {venueCity}
-                  </span>
-                ) : null}
-              </div>
-            )}
-
-            {daysLeft !== null ? (
-              <div className="pt-1">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#C9A227]/30 bg-white/10 px-3.5 py-1 text-[11px] font-medium tracking-wide text-[#F3E5AB]">
-                  {daysLeft} {daysLeft === 1 ? 'day' : 'days'} until the
-                  celebrations begin
-                </span>
-              </div>
-            ) : null}
-          </div>
+        <div className="heritage-divider py-1">
+          <span className="text-[#D4BA7A] text-xs">✦</span>
         </div>
 
-        {/* Invitation Code Lookup */}
-        <div className="px-5 py-6 sm:px-11 sm:py-9">
-          <div className="text-center">
-            <h2 className="font-display text-2xl sm:text-3xl font-semibold text-[#3D070E]">
-              Open Your Personal Invitation
-            </h2>
-            <p className="mt-2 text-sm leading-relaxed text-[#23140E]/70">
-              Enter the unique invite code shared by our families to view your
-              personalized ceremony itinerary, RSVP, and stay details.
+        {(formattedDate || venueCity) && (
+          <p className="text-[11px] sm:text-xs font-medium uppercase tracking-[0.24em] text-[#E6E2D5]/90">
+            {[formattedDate, venueCity].filter(Boolean).join('  ·  ')}
+          </p>
+        )}
+
+        <p className="text-xs sm:text-sm leading-relaxed text-[#E6E2D5]/75 max-w-xs mx-auto">
+          {isHi
+            ? 'अपना व्यक्तिगत निमंत्रण पत्र और कार्यक्रम देखने के लिए नीचे निमंत्रण कोड दर्ज करें।'
+            : 'Enter the personal invite code shared with your family to open your wedding invitation.'}
+        </p>
+
+        <form onSubmit={handleSubmit} className="space-y-3.5 pt-2">
+          <div>
+            <label htmlFor="invite-code-input" className="sr-only">
+              {isHi ? 'व्यक्तिगत निमंत्रण कोड' : 'Personal Invite Code'}
+            </label>
+            <input
+              id="invite-code-input"
+              type="text"
+              value={inviteCode}
+              onChange={(e) => setInviteCode(e.target.value)}
+              placeholder={
+                isHi ? 'निमंत्रण कोड (उदा., sharma-family)' : 'Invite code (e.g., sharma-family)'
+              }
+              autoComplete="off"
+              className="w-full border border-[#D4BA7A]/45 bg-[#0B221B]/65 px-4 py-3.5 text-center text-sm text-[#FDFBF4] placeholder:text-[#E6E2D5]/45 transition focus:border-[#D4BA7A]"
+            />
+          </div>
+
+          {errorMsg ? (
+            <p
+              role="alert"
+              className="border border-rose-400/50 bg-rose-950/60 px-3 py-2 text-xs text-rose-200"
+            >
+              {errorMsg}
             </p>
-          </div>
+          ) : null}
 
-          <form onSubmit={handleSubmit} className="mt-6 space-y-4">
-            <div>
-              <label
-                htmlFor="invite-code-input"
-                className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-[#6B0F1A]"
-              >
-                Personal Invite Code
-              </label>
-              <div className="relative mt-2">
-                <KeyRound className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#9E7B16]" />
-                <input
-                  id="invite-code-input"
-                  type="text"
-                  value={inviteCode}
-                  onChange={(e) => setInviteCode(e.target.value)}
-                  placeholder="e.g., sharma-family"
-                  autoComplete="off"
-                  className="w-full rounded-2xl border border-[#C9A227]/45 bg-[#FAF5EC]/75 pl-11 pr-4 py-3.5 text-sm sm:text-base text-[#23140E] placeholder:text-[#23140E]/40 transition"
-                />
-              </div>
-            </div>
+          <button
+            type="submit"
+            disabled={navigating}
+            className="inline-flex w-full items-center justify-center gap-2 border border-[#D4BA7A] bg-[#D4BA7A] px-6 py-3.5 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.22em] text-[#0B221B] transition hover:bg-[#EFE4BE] disabled:opacity-70 cursor-pointer"
+          >
+            {navigating ? (
+              <>
+                <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                <span>{isHi ? 'खुल रहा है...' : 'Opening Invitation...'}</span>
+              </>
+            ) : (
+              <>
+                <span>
+                  {isHi ? 'निमंत्रण पत्र खोलें' : 'Open Invitation'}
+                </span>
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </>
+            )}
+          </button>
+        </form>
 
-            {errorMsg ? (
-              <p
-                role="alert"
-                className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-2.5 text-sm text-rose-900"
-              >
-                {errorMsg}
-              </p>
-            ) : null}
-
-            <button
-              type="submit"
-              disabled={navigating}
-              className="group inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#5A0B15] via-[#6B0F1A] to-[#7D1220] px-6 py-3.5 text-sm sm:text-base font-semibold text-[#FAF5EC] shadow-lg shadow-[#6B0F1A]/20 transition hover:brightness-110 active:scale-[0.99] disabled:opacity-70 cursor-pointer"
-            >
-              {navigating ? (
-                <>
-                  <Loader2 className="h-4 w-4 animate-spin text-[#E6C667]" />
-                  <span>Opening Invitation...</span>
-                </>
-              ) : (
-                <>
-                  <span>View Invitation &amp; RSVP</span>
-                  <ArrowRight className="h-4 w-4 text-[#E6C667] transition-transform group-hover:translate-x-0.5" />
-                </>
-              )}
-            </button>
-          </form>
-
-          <div className="mt-7 border-t border-[#C9A227]/20 pt-5 text-center">
-            <Link
-              href="/admin"
-              className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium text-[#6B0F1A]/75 transition hover:bg-[#FAF5EC] hover:text-[#3D070E]"
-            >
-              <Lock className="h-3.5 w-3.5 text-[#9E7B16]" />
-              Host &amp; Admin Portal
-            </Link>
-          </div>
+        <div className="pt-4">
+          <Link
+            href="/admin"
+            className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.18em] text-[#CBB57C]/70 transition hover:text-[#EFE4BE]"
+          >
+            <Lock className="h-3 w-3" />
+            {isHi ? 'होस्ट / एडमिन लॉगिन' : 'Host Portal'}
+          </Link>
         </div>
       </div>
     </main>

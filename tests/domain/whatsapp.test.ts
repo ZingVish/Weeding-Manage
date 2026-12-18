@@ -50,7 +50,7 @@ describe('normalizePhoneForWhatsApp', () => {
 });
 
 describe('buildWhatsAppInviteMessage & buildWhatsAppShareUrl', () => {
-  it('filters out uninvited events like Reception and includes guest name and invite link', () => {
+  it('includes Hindi and English invitation text with invite link and omits function list', () => {
     const guest = {
       guest_name: 'Vikram Verma',
       phone: '+91 99001 12233',
@@ -66,7 +66,10 @@ describe('buildWhatsAppInviteMessage & buildWhatsAppShareUrl', () => {
     );
 
     expect(message).toContain('Vikram Verma');
-    expect(message).toContain('Shaadi / Wedding');
+    expect(message).toContain('नमस्ते Vikram Verma जी');
+    expect(message).toContain('शुभ विवाह समारोह');
+    expect(message).toContain('Aarav & Ananya');
+    expect(message).not.toContain('Shaadi / Wedding');
     expect(message).not.toContain('Grand Reception');
     expect(message).not.toContain('Haldi Ceremony');
     expect(message).toContain('https://wedding.example.com/invite/verma-colleagues');
@@ -80,7 +83,8 @@ describe('buildWhatsAppInviteMessage & buildWhatsAppShareUrl', () => {
     expect(url.startsWith('https://wa.me/919900112233?text=')).toBe(true);
     const decodedText = decodeURIComponent(url.split('?text=')[1]);
     expect(decodedText).toContain('Vikram Verma');
-    expect(decodedText).toContain('Shaadi / Wedding');
+    expect(decodedText).toContain('नमस्ते Vikram Verma जी');
+    expect(decodedText).not.toContain('Shaadi / Wedding');
     expect(decodedText).not.toContain('Grand Reception');
   });
 
@@ -97,6 +101,7 @@ describe('buildWhatsAppInviteMessage & buildWhatsAppShareUrl', () => {
     );
     expect(url.startsWith('https://wa.me/?text=')).toBe(true);
     const decodedText = decodeURIComponent(url.split('?text=')[1]);
-    expect(decodedText).toContain('Grand Reception');
+    expect(decodedText).toContain('Rohan Kapoor');
+    expect(decodedText).not.toContain('Grand Reception');
   });
 });

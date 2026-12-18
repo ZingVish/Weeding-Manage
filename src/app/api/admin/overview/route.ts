@@ -6,6 +6,7 @@ import type {
   GuestRecord,
   WeddingEvent,
   WeddingSettings,
+  WeddingTaskRecord,
   WishRecord,
 } from '@/types/wedding';
 
@@ -17,7 +18,7 @@ export async function GET() {
 
   const { supabase } = auth;
 
-  const [guestsRes, eventsRes, settingsRes, wishesRes, expensesRes] =
+  const [guestsRes, eventsRes, settingsRes, wishesRes, expensesRes, tasksRes] =
     await Promise.all([
       supabase
         .from('guests')
@@ -36,6 +37,12 @@ export async function GET() {
       supabase
         .from('expenses')
         .select('*')
+        .order('created_at', { ascending: false }),
+      supabase
+        .from('wedding_tasks')
+        .select('*')
+        .order('status', { ascending: false })
+        .order('due_date', { ascending: true, nullsFirst: false })
         .order('created_at', { ascending: false }),
     ]);
 
@@ -57,6 +64,7 @@ export async function GET() {
   const events = (eventsRes.data ?? []) as WeddingEvent[];
   const wishes = (wishesRes.data ?? []) as WishRecord[];
   const expenses = (expensesRes.data ?? []) as ExpenseRecord[];
+  const tasks = (tasksRes.error ? [] : tasksRes.data ?? []) as WeddingTaskRecord[];
   const settings: WeddingSettings = (settingsRes.data as WeddingSettings | null) ?? {
     id: 1,
     couple_names: 'Our Wedding',
@@ -75,6 +83,7 @@ export async function GET() {
     settings,
     wishes,
     expenses,
+    tasks,
     stats,
   });
 }

@@ -1,7 +1,8 @@
-'use client';
+﻿'use client';
 
 import React, { useMemo, useState } from 'react';
 import {
+  BellRing,
   Check,
   Download,
   Edit3,
@@ -15,7 +16,10 @@ import {
   X,
 } from 'lucide-react';
 import { normalizeInviteCode } from '@/lib/domain/invite';
-import { buildWhatsAppShareUrl } from '@/lib/domain/whatsapp';
+import {
+  buildWhatsAppReminderUrl,
+  buildWhatsAppShareUrl,
+} from '@/lib/domain/whatsapp';
 import type {
   GuestCategory,
   GuestRecord,
@@ -85,6 +89,15 @@ export default function GuestsTab({
   const [importOpen, setImportOpen] = useState(false);
   const [csvText, setCsvText] = useState('');
   const [importingCsv, setImportingCsv] = useState(false);
+
+  // Pending RSVP Reminder Queue Modal (#7)
+  const [remindersOpen, setRemindersOpen] = useState(false);
+  const [remindedIds, setRemindedIds] = useState<Record<string, boolean>>({});
+
+  const pendingGuests = useMemo(
+    () => guests.filter((g) => g.rsvp_status === 'Pending'),
+    [guests]
+  );
 
   const sortedEvents = useMemo(
     () =>
@@ -359,13 +372,13 @@ export default function GuestsTab({
       <div className="royal-card rounded-2xl p-4 space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="relative flex-1">
-            <Search className="w-4 h-4 text-[#2B1810]/45 absolute left-3 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-[#3D3A34]/45 absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search guest name, invite code, phone, or room..."
-              className="w-full pl-9 pr-3 py-2 rounded-xl border border-[#D4AF37]/40 bg-[#FDF8F0]/60 text-sm focus:outline-none focus:ring-2 focus:ring-[#D4AF37]"
+              className="w-full pl-9 pr-3 py-2 rounded-xl border border-[#D4BA7A]/40 bg-[#FDFBF4]/60 text-sm focus:outline-none focus:ring-2 focus:ring-[#D4BA7A]"
             />
           </div>
 
@@ -373,15 +386,23 @@ export default function GuestsTab({
             <button
               type="button"
               onClick={openAddModal}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#6B0F1A] text-white text-sm font-medium hover:bg-[#4A0810] transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#183D32] text-white text-sm font-medium hover:bg-[#0E221C] transition cursor-pointer"
             >
               <Plus className="w-4 h-4" />
               Add Guest
             </button>
             <button
               type="button"
+              onClick={() => setRemindersOpen(true)}
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-emerald-600/40 bg-emerald-50 text-emerald-800 text-sm font-medium hover:bg-emerald-100 transition cursor-pointer"
+            >
+              <BellRing className="w-4 h-4 text-emerald-700" />
+              Reminders ({pendingGuests.length})
+            </button>
+            <button
+              type="button"
               onClick={() => setImportOpen(true)}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-[#D4AF37]/50 bg-[#FDF8F0] text-[#6B0F1A] text-sm font-medium hover:bg-[#F5EBD6] transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-[#D4BA7A]/50 bg-[#FDFBF4] text-[#183D32] text-sm font-medium hover:bg-[#EBF0EA] transition cursor-pointer"
             >
               <Upload className="w-4 h-4" />
               Import CSV
@@ -389,7 +410,7 @@ export default function GuestsTab({
             <button
               type="button"
               onClick={handleExportCsv}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-[#D4AF37]/50 bg-white text-[#2B1810] text-sm font-medium hover:bg-[#FDF8F0] transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-[#D4BA7A]/50 bg-white text-[#3D3A34] text-sm font-medium hover:bg-[#FDFBF4] transition cursor-pointer"
             >
               <Download className="w-4 h-4" />
               Export CSV
@@ -398,7 +419,7 @@ export default function GuestsTab({
         </div>
 
         <div className="flex flex-wrap items-center gap-2 text-xs">
-          <span className="font-semibold text-[#2B1810]/70">RSVP:</span>
+          <span className="font-semibold text-[#3D3A34]/70">RSVP:</span>
           {(['All', 'Pending', 'Confirmed', 'Declined'] as const).map((st) => (
             <button
               key={st}
@@ -406,14 +427,14 @@ export default function GuestsTab({
               onClick={() => setRsvpFilter(st)}
               className={`px-2.5 py-1 rounded-full border transition cursor-pointer ${
                 rsvpFilter === st
-                  ? 'bg-[#6B0F1A] text-white border-[#6B0F1A]'
-                  : 'bg-white text-[#2B1810]/75 border-[#D4AF37]/35 hover:bg-[#FDF8F0]'
+                  ? 'bg-[#183D32] text-white border-[#183D32]'
+                  : 'bg-white text-[#3D3A34]/75 border-[#D4BA7A]/35 hover:bg-[#FDFBF4]'
               }`}
             >
               {st}
             </button>
           ))}
-          <span className="font-semibold text-[#2B1810]/70 ml-2">Side:</span>
+          <span className="font-semibold text-[#3D3A34]/70 ml-2">Side:</span>
           {(['All', 'Groom', 'Bride'] as const).map((side) => (
             <button
               key={side}
@@ -421,14 +442,14 @@ export default function GuestsTab({
               onClick={() => setSideFilter(side)}
               className={`px-2.5 py-1 rounded-full border transition cursor-pointer ${
                 sideFilter === side
-                  ? 'bg-[#B8860B] text-white border-[#B8860B]'
-                  : 'bg-white text-[#2B1810]/75 border-[#D4AF37]/35 hover:bg-[#FDF8F0]'
+                  ? 'bg-[#927741] text-white border-[#927741]'
+                  : 'bg-white text-[#3D3A34]/75 border-[#D4BA7A]/35 hover:bg-[#FDFBF4]'
               }`}
             >
               {side}
             </button>
           ))}
-          <span className="ml-auto text-[#2B1810]/60">
+          <span className="ml-auto text-[#3D3A34]/60">
             Showing {filteredGuests.length} of {guests.length}
           </span>
         </div>
@@ -436,7 +457,7 @@ export default function GuestsTab({
 
       {/* Guest List */}
       {filteredGuests.length === 0 ? (
-        <div className="royal-card rounded-2xl p-8 text-center text-sm text-[#2B1810]/60">
+        <div className="royal-card rounded-2xl p-8 text-center text-sm text-[#3D3A34]/60">
           No guests match the current search/filter.
         </div>
       ) : (
@@ -462,13 +483,13 @@ export default function GuestsTab({
             return (
               <div
                 key={guest.id}
-                className="royal-card rounded-2xl p-4 transition hover:border-[#D4AF37]"
+                className="royal-card rounded-2xl p-4 transition hover:border-[#D4BA7A]"
               >
                 <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
                   {/* Guest info */}
                   <div className="space-y-1 min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
-                      <h3 className="font-bold text-[#6B0F1A] text-base">
+                      <h3 className="font-bold text-[#183D32] text-base">
                         {guest.guest_name}
                       </h3>
                       <span
@@ -476,23 +497,23 @@ export default function GuestsTab({
                       >
                         {guest.rsvp_status}
                       </span>
-                      <span className="text-[11px] px-2 py-0.5 rounded-full bg-[#FDF8F0] border border-[#D4AF37]/35 text-[#2B1810]/80">
-                        {guest.side} · {guest.category}
+                      <span className="text-[11px] px-2 py-0.5 rounded-full bg-[#FDFBF4] border border-[#D4BA7A]/35 text-[#3D3A34]/80">
+                        {guest.side} Â· {guest.category}
                       </span>
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#2B1810]/70">
-                      <span className="font-mono bg-[#FDF8F0] px-1.5 py-0.5 rounded border border-[#D4AF37]/25">
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#3D3A34]/70">
+                      <span className="font-mono bg-[#FDFBF4] px-1.5 py-0.5 rounded border border-[#D4BA7A]/25">
                         /invite/{guest.invite_code}
                       </span>
                       <span>
                         Pax: <strong>{guest.confirmed_pax}</strong> /{' '}
                         {guest.max_pax}
                       </span>
-                      {guest.phone && <span>📞 {guest.phone}</span>}
+                      {guest.phone && <span>ðŸ“ž {guest.phone}</span>}
                       {guest.hotel_room && (
-                        <span className="text-[#6B0F1A] font-medium">
-                          🏨 {guest.hotel_room}
+                        <span className="text-[#183D32] font-medium">
+                          ðŸ¨ {guest.hotel_room}
                         </span>
                       )}
                     </div>
@@ -516,8 +537,8 @@ export default function GuestsTab({
                           }
                           className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium border transition cursor-pointer ${
                             isAllowed
-                              ? 'bg-[#6B0F1A] text-white border-[#6B0F1A] shadow-xs'
-                              : 'bg-white text-[#2B1810]/55 border-[#2B1810]/20 hover:border-[#6B0F1A]/50'
+                              ? 'bg-[#183D32] text-white border-[#183D32] shadow-xs'
+                              : 'bg-white text-[#3D3A34]/55 border-[#3D3A34]/20 hover:border-[#183D32]/50'
                           } ${isBusy ? 'opacity-50' : ''}`}
                         >
                           {isBusy ? (
@@ -547,7 +568,7 @@ export default function GuestsTab({
                       target="_blank"
                       rel="noopener noreferrer"
                       title="Preview guest invite page"
-                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl border border-[#D4AF37]/40 text-xs text-[#2B1810] hover:bg-[#FDF8F0]"
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl border border-[#D4BA7A]/40 text-xs text-[#3D3A34] hover:bg-[#FDFBF4]"
                     >
                       <ExternalLink className="w-3.5 h-3.5" />
                     </a>
@@ -555,7 +576,7 @@ export default function GuestsTab({
                       type="button"
                       onClick={() => openEditModal(guest)}
                       title="Edit guest"
-                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl border border-[#D4AF37]/40 text-xs text-[#6B0F1A] hover:bg-[#FDF8F0] cursor-pointer"
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl border border-[#D4BA7A]/40 text-xs text-[#183D32] hover:bg-[#FDFBF4] cursor-pointer"
                     >
                       <Edit3 className="w-3.5 h-3.5" />
                     </button>
@@ -578,15 +599,15 @@ export default function GuestsTab({
       {/* Add / Edit Guest Modal */}
       {modalOpen && (
         <div className="fixed inset-0 z-50 bg-black/45 flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-5 sm:p-6 border border-[#D4AF37]/50 shadow-2xl">
-            <div className="flex items-center justify-between pb-3 border-b border-[#D4AF37]/25">
-              <h3 className="text-lg font-bold text-[#6B0F1A] font-display">
+          <div className="bg-white rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-5 sm:p-6 border border-[#D4BA7A]/50 shadow-2xl">
+            <div className="flex items-center justify-between pb-3 border-b border-[#D4BA7A]/25">
+              <h3 className="text-lg font-bold text-[#183D32] font-display">
                 {editingGuest ? 'Edit Guest' : 'Add New Guest'}
               </h3>
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
-                className="p-1 text-[#2B1810]/60 hover:text-[#6B0F1A]"
+                className="p-1 text-[#3D3A34]/60 hover:text-[#183D32]"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -595,7 +616,7 @@ export default function GuestsTab({
             <form onSubmit={handleSaveGuest} className="mt-4 space-y-3 text-sm">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-[#2B1810]/75 mb-1">
+                  <label className="block text-xs font-semibold text-[#3D3A34]/75 mb-1">
                     Guest / Family Name *
                   </label>
                   <input
@@ -606,11 +627,11 @@ export default function GuestsTab({
                       setForm({ ...form, guest_name: e.target.value })
                     }
                     placeholder="Sharma Family"
-                    className="w-full px-3 py-2 rounded-xl border border-[#D4AF37]/40 focus:outline-none focus:ring-2 focus:ring-[#D4AF37]"
+                    className="w-full px-3 py-2 rounded-xl border border-[#D4BA7A]/40 focus:outline-none focus:ring-2 focus:ring-[#D4BA7A]"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#2B1810]/75 mb-1">
+                  <label className="block text-xs font-semibold text-[#3D3A34]/75 mb-1">
                     Invite Code Slug *
                   </label>
                   <input
@@ -621,14 +642,14 @@ export default function GuestsTab({
                       setForm({ ...form, invite_code: e.target.value })
                     }
                     placeholder="sharma-family"
-                    className="w-full px-3 py-2 rounded-xl border border-[#D4AF37]/40 font-mono focus:outline-none focus:ring-2 focus:ring-[#D4AF37]"
+                    className="w-full px-3 py-2 rounded-xl border border-[#D4BA7A]/40 font-mono focus:outline-none focus:ring-2 focus:ring-[#D4BA7A]"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-[#2B1810]/75 mb-1">
+                  <label className="block text-xs font-semibold text-[#3D3A34]/75 mb-1">
                     Phone (with country code)
                   </label>
                   <input
@@ -636,11 +657,11 @@ export default function GuestsTab({
                     value={form.phone}
                     onChange={(e) => setForm({ ...form, phone: e.target.value })}
                     placeholder="+919876543210"
-                    className="w-full px-3 py-2 rounded-xl border border-[#D4AF37]/40"
+                    className="w-full px-3 py-2 rounded-xl border border-[#D4BA7A]/40"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#2B1810]/75 mb-1">
+                  <label className="block text-xs font-semibold text-[#3D3A34]/75 mb-1">
                     Side
                   </label>
                   <select
@@ -648,14 +669,14 @@ export default function GuestsTab({
                     onChange={(e) =>
                       setForm({ ...form, side: e.target.value as WeddingSide })
                     }
-                    className="w-full px-3 py-2 rounded-xl border border-[#D4AF37]/40 bg-white"
+                    className="w-full px-3 py-2 rounded-xl border border-[#D4BA7A]/40 bg-white"
                   >
                     <option value="Groom">Groom</option>
                     <option value="Bride">Bride</option>
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#2B1810]/75 mb-1">
+                  <label className="block text-xs font-semibold text-[#3D3A34]/75 mb-1">
                     Category
                   </label>
                   <select
@@ -666,7 +687,7 @@ export default function GuestsTab({
                         category: e.target.value as GuestCategory,
                       })
                     }
-                    className="w-full px-3 py-2 rounded-xl border border-[#D4AF37]/40 bg-white"
+                    className="w-full px-3 py-2 rounded-xl border border-[#D4BA7A]/40 bg-white"
                   >
                     <option value="Family">Family</option>
                     <option value="Friends">Friends</option>
@@ -678,7 +699,7 @@ export default function GuestsTab({
 
               <div className="grid grid-cols-3 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-[#2B1810]/75 mb-1">
+                  <label className="block text-xs font-semibold text-[#3D3A34]/75 mb-1">
                     Max Pax *
                   </label>
                   <input
@@ -692,11 +713,11 @@ export default function GuestsTab({
                         max_pax: Math.max(1, Number(e.target.value) || 1),
                       })
                     }
-                    className="w-full px-3 py-2 rounded-xl border border-[#D4AF37]/40"
+                    className="w-full px-3 py-2 rounded-xl border border-[#D4BA7A]/40"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#2B1810]/75 mb-1">
+                  <label className="block text-xs font-semibold text-[#3D3A34]/75 mb-1">
                     Confirmed Pax
                   </label>
                   <input
@@ -713,11 +734,11 @@ export default function GuestsTab({
                         ),
                       })
                     }
-                    className="w-full px-3 py-2 rounded-xl border border-[#D4AF37]/40"
+                    className="w-full px-3 py-2 rounded-xl border border-[#D4BA7A]/40"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#2B1810]/75 mb-1">
+                  <label className="block text-xs font-semibold text-[#3D3A34]/75 mb-1">
                     RSVP Status
                   </label>
                   <select
@@ -728,7 +749,7 @@ export default function GuestsTab({
                         rsvp_status: e.target.value as RsvpStatus,
                       })
                     }
-                    className="w-full px-3 py-2 rounded-xl border border-[#D4AF37]/40 bg-white"
+                    className="w-full px-3 py-2 rounded-xl border border-[#D4BA7A]/40 bg-white"
                   >
                     <option value="Pending">Pending</option>
                     <option value="Confirmed">Confirmed</option>
@@ -738,7 +759,7 @@ export default function GuestsTab({
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#2B1810]/75 mb-1.5">
+                <label className="block text-xs font-semibold text-[#3D3A34]/75 mb-1.5">
                   Invited Events
                 </label>
                 <div className="flex flex-wrap gap-2">
@@ -758,8 +779,8 @@ export default function GuestsTab({
                         }}
                         className={`inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-medium border cursor-pointer ${
                           checked
-                            ? 'bg-[#6B0F1A] text-white border-[#6B0F1A]'
-                            : 'bg-[#FDF8F0] text-[#2B1810]/75 border-[#D4AF37]/40'
+                            ? 'bg-[#183D32] text-white border-[#183D32]'
+                            : 'bg-[#FDFBF4] text-[#3D3A34]/75 border-[#D4BA7A]/40'
                         }`}
                       >
                         {checked && <Check className="w-3 h-3" />}
@@ -772,7 +793,7 @@ export default function GuestsTab({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-[#2B1810]/75 mb-1">
+                  <label className="block text-xs font-semibold text-[#3D3A34]/75 mb-1">
                     Hotel & Room (Optional)
                   </label>
                   <input
@@ -782,11 +803,11 @@ export default function GuestsTab({
                       setForm({ ...form, hotel_room: e.target.value })
                     }
                     placeholder="Taj Lake Palace - Room 204"
-                    className="w-full px-3 py-2 rounded-xl border border-[#D4AF37]/40"
+                    className="w-full px-3 py-2 rounded-xl border border-[#D4BA7A]/40"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#2B1810]/75 mb-1">
+                  <label className="block text-xs font-semibold text-[#3D3A34]/75 mb-1">
                     Internal Notes
                   </label>
                   <input
@@ -794,7 +815,7 @@ export default function GuestsTab({
                     value={form.notes}
                     onChange={(e) => setForm({ ...form, notes: e.target.value })}
                     placeholder="VIP welcome basket..."
-                    className="w-full px-3 py-2 rounded-xl border border-[#D4AF37]/40"
+                    className="w-full px-3 py-2 rounded-xl border border-[#D4BA7A]/40"
                   />
                 </div>
               </div>
@@ -803,14 +824,14 @@ export default function GuestsTab({
                 <button
                   type="button"
                   onClick={() => setModalOpen(false)}
-                  className="px-4 py-2 rounded-xl border border-[#D4AF37]/40 text-sm text-[#2B1810] hover:bg-[#FDF8F0]"
+                  className="px-4 py-2 rounded-xl border border-[#D4BA7A]/40 text-sm text-[#3D3A34] hover:bg-[#FDFBF4]"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={savingGuest}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#6B0F1A] text-white text-sm font-semibold hover:bg-[#4A0810] disabled:opacity-60 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#183D32] text-white text-sm font-semibold hover:bg-[#0E221C] disabled:opacity-60 cursor-pointer"
                 >
                   {savingGuest && <Loader2 className="w-4 h-4 animate-spin" />}
                   {savingGuest ? 'Saving...' : editingGuest ? 'Save Changes' : 'Create Guest'}
@@ -821,27 +842,121 @@ export default function GuestsTab({
         </div>
       )}
 
+      {/* Pending RSVP WhatsApp Reminder Queue Modal */}
+      {remindersOpen && (
+        <div className="fixed inset-0 z-50 bg-black/45 flex items-center justify-center p-4">
+          <div className="bg-white rounded-2xl max-w-2xl w-full max-h-[85vh] flex flex-col border border-[#D4BA7A]/50 shadow-2xl overflow-hidden">
+            <div className="flex items-center justify-between px-5 py-4 border-b border-[#D4BA7A]/25 bg-[#FDFBF4]">
+              <div>
+                <h3 className="text-lg font-bold text-[#183D32] font-display flex items-center gap-2">
+                  <BellRing className="w-5 h-5 text-emerald-700" />
+                  Pending RSVP Reminder Queue ({pendingGuests.length})
+                </h3>
+                <p className="text-xs text-[#3D3A34]/70 mt-0.5">
+                  Send 1-click Hindi + English WhatsApp reminders to guests who haven&apos;t responded yet.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setRemindersOpen(false)}
+                className="p-1 text-[#3D3A34]/60 hover:text-[#183D32] cursor-pointer"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="overflow-y-auto p-4 sm:p-5 space-y-2.5 flex-1">
+              {pendingGuests.length === 0 ? (
+                <div className="py-10 text-center text-sm text-emerald-800 bg-emerald-50 rounded-xl border border-emerald-200">
+                  All invited guests have already responded! No pending reminders.
+                </div>
+              ) : (
+                pendingGuests.map((guest, idx) => {
+                  const isSent = Boolean(remindedIds[guest.id]);
+                  const reminderUrl = buildWhatsAppReminderUrl(
+                    guest,
+                    baseUrl,
+                    settings.couple_names
+                  );
+                  return (
+                    <div
+                      key={guest.id}
+                      className={`flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border p-3.5 transition ${
+                        isSent
+                          ? 'bg-emerald-50/60 border-emerald-200'
+                          : 'bg-[#FDFBF4]/60 border-[#D4BA7A]/35'
+                      }`}
+                    >
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-2">
+                          <span className="text-xs font-mono text-[#3D3A34]/50">
+                            #{idx + 1}
+                          </span>
+                          <p className="font-semibold text-sm text-[#0E221C] truncate">
+                            {guest.guest_name}
+                          </p>
+                          {isSent && (
+                            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-semibold text-emerald-800">
+                              <Check className="w-3 h-3" />
+                              Reminded
+                            </span>
+                          )}
+                        </div>
+                        <p className="text-xs text-[#3D3A34]/65 mt-0.5">
+                          {guest.phone || 'No phone number (pick contact in WhatsApp)'}{' '}
+                          â€¢ Max {guest.max_pax} pax
+                        </p>
+                      </div>
+
+                      <a
+                        href={reminderUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() =>
+                          setRemindedIds((prev) => ({
+                            ...prev,
+                            [guest.id]: true,
+                          }))
+                        }
+                        className={`inline-flex shrink-0 items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold transition ${
+                          isSent
+                            ? 'bg-white border border-emerald-300 text-emerald-800 hover:bg-emerald-50'
+                            : 'bg-emerald-600 text-white hover:bg-emerald-700'
+                        }`}
+                      >
+                        <MessageCircle className="w-3.5 h-3.5" />
+                        {isSent ? 'Send Again' : 'Send Reminder'}
+                      </a>
+                    </div>
+                  );
+                })
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* CSV Import Modal */}
       {importOpen && (
         <div className="fixed inset-0 z-50 bg-black/45 flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-lg w-full p-5 sm:p-6 border border-[#D4AF37]/50 shadow-2xl">
-            <div className="flex items-center justify-between pb-3 border-b border-[#D4AF37]/25">
-              <h3 className="text-lg font-bold text-[#6B0F1A] font-display">
+          <div className="bg-white rounded-2xl max-w-lg w-full p-5 sm:p-6 border border-[#D4BA7A]/50 shadow-2xl">
+            <div className="flex items-center justify-between pb-3 border-b border-[#D4BA7A]/25">
+              <h3 className="text-lg font-bold text-[#183D32] font-display">
                 Bulk Import Guests (CSV)
               </h3>
               <button
                 type="button"
                 onClick={() => setImportOpen(false)}
-                className="p-1 text-[#2B1810]/60 hover:text-[#6B0F1A]"
+                className="p-1 text-[#3D3A34]/60 hover:text-[#183D32]"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             <form onSubmit={handleCsvImport} className="mt-4 space-y-3 text-sm">
-              <p className="text-xs text-[#2B1810]/70">
+              <p className="text-xs text-[#3D3A34]/70">
                 Upload a CSV file or paste CSV rows with headers:{' '}
-                <code className="bg-[#FDF8F0] px-1 rounded">
+                <code className="bg-[#FDFBF4] px-1 rounded">
                   invite_code,guest_name,phone,side,category,max_pax,allowed_events
                 </code>{' '}
                 (separate multiple events with <code>;</code>).
@@ -851,7 +966,7 @@ export default function GuestsTab({
                 type="file"
                 accept=".csv,text/csv"
                 onChange={handleCsvFileSelect}
-                className="block w-full text-xs text-[#2B1810] file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:bg-[#FDF8F0] file:text-[#6B0F1A] file:font-semibold"
+                className="block w-full text-xs text-[#3D3A34] file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:bg-[#FDFBF4] file:text-[#183D32] file:font-semibold"
               />
 
               <textarea
@@ -859,21 +974,21 @@ export default function GuestsTab({
                 value={csvText}
                 onChange={(e) => setCsvText(e.target.value)}
                 placeholder="invite_code,guest_name,phone,side,category,max_pax,allowed_events&#10;patel-family,Patel Family,+919876543210,Bride,Family,4,haldi;sangeet;wedding;reception"
-                className="w-full p-3 rounded-xl border border-[#D4AF37]/40 font-mono text-xs focus:outline-none focus:ring-2 focus:ring-[#D4AF37]"
+                className="w-full p-3 rounded-xl border border-[#D4BA7A]/40 font-mono text-xs focus:outline-none focus:ring-2 focus:ring-[#D4BA7A]"
               />
 
               <div className="pt-2 flex justify-end gap-2">
                 <button
                   type="button"
                   onClick={() => setImportOpen(false)}
-                  className="px-4 py-2 rounded-xl border border-[#D4AF37]/40 text-sm"
+                  className="px-4 py-2 rounded-xl border border-[#D4BA7A]/40 text-sm"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={importingCsv || !csvText.trim()}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#6B0F1A] text-white text-sm font-semibold hover:bg-[#4A0810] disabled:opacity-60 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#183D32] text-white text-sm font-semibold hover:bg-[#0E221C] disabled:opacity-60 cursor-pointer"
                 >
                   {importingCsv && <Loader2 className="w-4 h-4 animate-spin" />}
                   {importingCsv ? 'Importing...' : 'Import Guests'}
