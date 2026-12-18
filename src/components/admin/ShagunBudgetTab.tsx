@@ -1,6 +1,6 @@
-﻿'use client';
+'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   Edit3,
   Gift,
@@ -72,6 +72,15 @@ export default function ShagunBudgetTab({
   const [expDueDate, setExpDueDate] = useState('');
   const [expNotes, setExpNotes] = useState('');
   const [savingExpense, setSavingExpense] = useState(false);
+
+  useEffect(() => {
+    if (!expenseModalOpen) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, [expenseModalOpen]);
 
   const [feedback, setFeedback] = useState<{
     type: 'success' | 'error';
@@ -362,7 +371,7 @@ export default function ShagunBudgetTab({
                   <option key={g.id} value={g.id}>
                     {g.guest_name} ({g.invite_code})
                     {g.shagun_amount > 0
-                      ? ` â€” ${formatInr(g.shagun_amount)}`
+                      ? ` — ${formatInr(g.shagun_amount)}`
                       : ''}
                   </option>
                 ))}
@@ -443,7 +452,7 @@ export default function ShagunBudgetTab({
                         {formatInr(Number(g.shagun_amount) || 0)}
                       </td>
                       <td className="py-2.5 pr-3 text-xs text-[#3D3A34]/75">
-                        {g.shagun_note || 'â€”'}
+                        {g.shagun_note || '—'}
                       </td>
                       <td className="py-2.5 text-right">
                         <button
@@ -587,7 +596,7 @@ export default function ShagunBudgetTab({
                         {formatInr(balance)}
                       </td>
                       <td className="py-3 pr-3 text-xs text-[#3D3A34]/70">
-                        {exp.due_date || 'â€”'}
+                        {exp.due_date || '—'}
                       </td>
                       <td className="py-3 text-right space-x-1">
                         <button
@@ -618,8 +627,14 @@ export default function ShagunBudgetTab({
 
       {/* Add / Edit Expense Modal */}
       {expenseModalOpen && (
-        <div className="fixed inset-0 z-50 bg-black/45 flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-md w-full p-5 sm:p-6 border border-[#D4BA7A]/50 shadow-2xl">
+        <div
+          onClick={() => setExpenseModalOpen(false)}
+          className="fixed inset-0 z-50 bg-black/50 backdrop-blur-[1px] flex items-center justify-center p-4 overflow-y-auto"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="bg-white rounded-2xl max-w-md w-full max-h-[90vh] overflow-y-auto p-5 sm:p-6 border border-[#D4BA7A]/50 shadow-2xl"
+          >
             <div className="flex items-center justify-between pb-3 border-b border-[#D4BA7A]/25">
               <h3 className="text-lg font-bold text-[#183D32] font-display">
                 {editingExpense ? 'Edit Vendor Expense' : 'Add Vendor Expense'}

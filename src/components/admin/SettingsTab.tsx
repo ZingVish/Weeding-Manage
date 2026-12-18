@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import React, { useEffect, useState } from 'react';
 import {
@@ -499,7 +499,7 @@ export default function SettingsTab({
                   weather_tip: e.target.value,
                 })
               }
-              placeholder="e.g., Late January evenings are chilly â€” please carry a light shawl or jacket."
+              placeholder="e.g., Late January evenings are chilly — please carry a light shawl or jacket."
               className="w-full px-3 py-2 rounded-xl border border-[#D4BA7A]/40"
             />
           </div>
@@ -594,7 +594,7 @@ export default function SettingsTab({
                   Our Story Timeline
                 </h3>
                 <p className="text-[11px] text-[#3D3A34]/60">
-                  Add 2â€“5 milestones (e.g., First Met, Proposal, Wedding Day)
+                  Add 2–5 milestones (e.g., First Met, Proposal, Wedding Day)
                 </p>
               </div>
               <button

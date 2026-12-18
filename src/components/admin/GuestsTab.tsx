@@ -1,6 +1,6 @@
-﻿'use client';
+'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   BellRing,
   Check,
@@ -93,6 +93,15 @@ export default function GuestsTab({
   // Pending RSVP Reminder Queue Modal (#7)
   const [remindersOpen, setRemindersOpen] = useState(false);
   const [remindedIds, setRemindedIds] = useState<Record<string, boolean>>({});
+
+  useEffect(() => {
+    if (!modalOpen && !importOpen && !remindersOpen) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, [modalOpen, importOpen, remindersOpen]);
 
   const pendingGuests = useMemo(
     () => guests.filter((g) => g.rsvp_status === 'Pending'),
@@ -498,7 +507,7 @@ export default function GuestsTab({
                         {guest.rsvp_status}
                       </span>
                       <span className="text-[11px] px-2 py-0.5 rounded-full bg-[#FDFBF4] border border-[#D4BA7A]/35 text-[#3D3A34]/80">
-                        {guest.side} Â· {guest.category}
+                        {guest.side} · {guest.category}
                       </span>
                     </div>
 
@@ -904,7 +913,7 @@ export default function GuestsTab({
                         </div>
                         <p className="text-xs text-[#3D3A34]/65 mt-0.5">
                           {guest.phone || 'No phone number (pick contact in WhatsApp)'}{' '}
-                          â€¢ Max {guest.max_pax} pax
+                          • Max {guest.max_pax} pax
                         </p>
                       </div>
 

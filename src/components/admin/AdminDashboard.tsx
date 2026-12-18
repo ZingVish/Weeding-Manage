@@ -270,7 +270,7 @@ export default function AdminDashboard({
             </button>
           </div>
         ) : data ? (
-          <div className="animate-royal-fade-up">
+          <div>
             {activeTab === 'overview' && (
               <OverviewTab guests={data.guests} events={data.events} />
             )}

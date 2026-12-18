@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import React, { useMemo, useState } from 'react';
 import {
@@ -273,7 +273,7 @@ export default function LogisticsTab({
                         {guest.guest_name}
                       </h3>
                       <span className="text-xs text-[#3D3A34]/65">
-                        ({guest.confirmed_pax || guest.max_pax} pax Â· {guest.side})
+                        ({guest.confirmed_pax || guest.max_pax} pax · {guest.side})
                       </span>
                       {arrival.pickup_needed && (
                         <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200">
@@ -282,11 +282,11 @@ export default function LogisticsTab({
                       )}
                     </div>
                     <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-xs text-[#3D3A34]/70">
-                      <span>Phone: {guest.phone || 'â€”'}</span>
+                      <span>Phone: {guest.phone || '—'}</span>
                       <span>
                         Travel:{' '}
                         {arrival.is_outstation
-                          ? `${arrival.travel_mode || 'Outstation'} Â· ${
+                          ? `${arrival.travel_mode || 'Outstation'} · ${
                               arrival.arrival_datetime || 'Time TBD'
                             }`
                           : 'Local / Not outstation'}
